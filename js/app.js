@@ -413,6 +413,7 @@
     if (whatsapp) {
       var msg = P.montarMensagem(r, C);
       rod += '<a class="btn btn--primario btn--largo" href="' + esc(P.linkWhatsapp(whatsapp, msg)) + '" target="_blank" rel="noopener" data-foco="gaveta:whats">Pedir confirmação pelo WhatsApp</a>' +
+        '<p class="gaveta__dica">Abre o WhatsApp' + (C.marca.nome ? ' da ' + esc(C.marca.nome) : '') + ' com a lista pronta. Disponibilidade e valores são confirmados na conversa.</p>' +
         '<button type="button" class="btn btn--secundario btn--largo" data-copiar data-foco="gaveta:copiar">Copiar lista</button>';
     } else {
       rod += '<button type="button" class="btn btn--primario btn--largo" data-copiar data-foco="gaveta:copiar">Copiar lista da encomenda</button>' +
@@ -683,6 +684,13 @@
       $$('[data-marca-nome]').forEach(function (el) { el.textContent = C.marca.nome; el.hidden = false; });
       document.title = 'Natal à Mesa · ' + C.marca.nome + ' — Cardápio de Natal ' + C.campanha.ano;
     }
+    $$('[data-marca-slogan]').forEach(function (el) {
+      if (C.marca && presente(C.marca.slogan)) el.textContent = C.marca.slogan.replace(/\.$/, '');
+      else el.hidden = true;
+    });
+    $$('[data-whatsapp-link]').forEach(function (el) {
+      if (whatsapp) { el.href = 'https://wa.me/' + whatsapp; el.hidden = false; } else el.hidden = true;
+    });
 
     // Fatos do hero, derivados dos preços confirmados
     var fatos = [];
@@ -712,9 +720,10 @@
 
     // Contato
     var ct = '';
-    if (whatsapp) ct += '<li><a href="https://wa.me/' + whatsapp + '" target="_blank" rel="noopener">WhatsApp</a></li>';
-    if (C.contato && /^https:\/\//.test(C.contato.instagram || '')) ct += '<li><a href="' + esc(C.contato.instagram) + '" target="_blank" rel="noopener">Instagram</a></li>';
+    if (whatsapp) ct += '<li><a href="https://wa.me/' + whatsapp + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.contato.whatsappExibicao || '') + '</a></li>';
+    if (C.contato && /^https:\/\//.test(C.contato.instagram || '')) ct += '<li><a href="' + esc(C.contato.instagram) + '" target="_blank" rel="noopener">Instagram ' + esc(C.contato.instagramExibicao || '') + '</a></li>';
     if (C.contato && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(C.contato.email || '')) ct += '<li><a href="mailto:' + esc(C.contato.email) + '">' + esc(C.contato.email) + '</a></li>';
+    if (C.logistica && presente(C.logistica.endereco)) ct += '<li><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(C.logistica.endereco) + '" target="_blank" rel="noopener">Ver endereço no mapa</a></li>';
     if (ct) { $('[data-contato-lista]').innerHTML = ct; $('[data-contato]').hidden = false; }
 
     if (prototipo) renderPendencias();
@@ -723,19 +732,39 @@
   function renderPendencias() {
     var pend = [];
     if (!presente(C.marca.nome)) pend.push('Nome da marca');
-    if (!presente(C.marca.logotipo)) pend.push('Logotipo');
-    if (!whatsapp) pend.push(C.contato.whatsapp ? 'WhatsApp em formato inválido (use só dígitos com DDI e DDD)' : 'WhatsApp para encomendas (por enquanto, a seleção é copiada)');
-    if (!presente(C.contato.instagram) && !presente(C.contato.email)) pend.push('Outros contatos (Instagram, e-mail)');
-    var rot = { prazoEncomenda: 'Prazo de encomendas', retirada: 'Retirada', entrega: 'Entrega', endereco: 'Endereço', pagamento: 'Formas de pagamento' };
+    if (!presente(C.marca.logotipo)) pend.push('Logotipo oficial (por enquanto, o nome em letra cursiva)');
+    if (!whatsapp) pend.push(C.contato.whatsapp ? 'WhatsApp em formato inválido (use só dígitos com DDI e DDD)' : 'WhatsApp para encomendas');
+    if (!presente(C.contato.email)) pend.push('E-mail comercial');
+    var rot = { retirada: 'Retirada', entrega: 'Entrega', endereco: 'Endereço', pagamento: 'Formas de pagamento' };
     Object.keys(rot).forEach(function (k) { if (!presente(C.logistica[k])) pend.push(rot[k]); });
+    pend.push('Prazo específico para as encomendas de Natal');
     var semPreco = C.produtos.filter(function (p) { return !P.temPreco(p); }).map(function (p) { return p.nome; });
-    if (semPreco.length) pend.push('Preços: ' + semPreco.join(', '));
+    if (semPreco.length) pend.push('Valores: ' + semPreco.join(', '));
     var prov = C.produtos.filter(function (p) { return p.nomeConfirmado === false; }).map(function (p) { return p.nome; });
-    if (prov.length) pend.push('Nomes das travessas (provisórios: ' + prov.join(', ') + ') e tamanhos');
-    pend.push('Sabores das rabanadas recheadas e das guirlandas');
+    if (prov.length) pend.push('Nomes e tamanhos definitivos das travessas (provisórios: ' + prov.join(', ') + ')');
+    pend.push('Sabores das guirlandas e das rabanadas recheadas');
     pend.push('Peso, rendimento, ingredientes e alergênicos');
-    pend.push('Confirmar se a faixa de 10+ vale por tipo de rabanada (interpretação atual)');
+    pend.push('Regra definitiva do desconto por quantidade (hoje: 10+ do mesmo tipo de rabanada)');
     $('[data-pendencias-lista]').innerHTML = pend.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  }
+
+  /* ---------- Paralaxe leve (só transform, desligado com movimento reduzido) ---------- */
+  function paralaxe() {
+    var els = $$('[data-paralaxe]');
+    if (reduzMovimento || !els.length) return;
+    var pedido = false;
+    function aplicar() {
+      pedido = false;
+      var h = window.innerHeight;
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > h + 200) return;
+        var d = (r.top + r.height / 2 - h / 2) * (+el.getAttribute('data-paralaxe'));
+        el.style.translate = '0 ' + d.toFixed(1) + 'px';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(aplicar); } }, { passive: true });
+    aplicar();
   }
 
   /* ---------- Navegação ---------- */
@@ -798,6 +827,7 @@
   renderCatalogo();
   atualizarTudo();
   revelar();
+  paralaxe();
   document.documentElement.classList.add('pronto');
 
   // Sincroniza entre abas

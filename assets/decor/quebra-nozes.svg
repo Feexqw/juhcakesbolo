@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 340" role="img" aria-label="Soldadinho quebra-nozes">
+<defs><linearGradient id="j" x1="0" x2="1"><stop offset="0" stop-color="#D21F3C"/><stop offset="1" stop-color="#9C1028"/></linearGradient>
+<linearGradient id="o" x1="0" x2="1"><stop offset="0" stop-color="#F1D28E"/><stop offset="1" stop-color="#B98B3E"/></linearGradient></defs>
+<g stroke="#4A2418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="22" y="318" width="106" height="18" rx="4" fill="url(#o)"/>
+<rect x="46" y="250" width="24" height="70" fill="#1E2C4F"/><rect x="80" y="250" width="24" height="70" fill="#1E2C4F"/>
+<path d="M42 300 H72 V320 H40 Z M78 300 H108 L110 320 H78 Z" fill="#1A1210"/>
+<path d="M36 156 H114 L118 258 H32 Z" fill="url(#j)"/>
+<path d="M36 156 L114 250 M114 156 L36 250" stroke="#FFF7EA" stroke-width="7"/>
+<path d="M36 156 L114 250 M114 156 L36 250" stroke="#4A2418" stroke-width="1" opacity=".3"/>
+<rect x="30" y="236" width="90" height="12" fill="#1A1210"/><rect x="66" y="234" width="18" height="16" rx="2" fill="url(#o)"/>
+<circle cx="75" cy="184" r="4" fill="url(#o)"/><circle cx="75" cy="206" r="4" fill="url(#o)"/>
+<rect x="16" y="160" width="18" height="78" rx="9" fill="url(#j)"/><rect x="116" y="160" width="18" height="78" rx="9" fill="url(#j)"/>
+<circle cx="25" cy="244" r="9" fill="#FFF7EA"/><circle cx="125" cy="244" r="9" fill="#FFF7EA"/>
+<path d="M14 156 C14 146 24 144 36 146 L36 166 C26 166 16 166 14 156 Z M136 156 C136 146 126 144 114 146 L114 166 C124 166 134 166 136 156 Z" fill="url(#o)"/>
+<rect x="44" y="92" width="62" height="66" rx="8" fill="#F6CDAE"/>
+<circle cx="54" cy="128" r="7" fill="#EE8E8A" stroke="none" opacity=".7"/><circle cx="96" cy="128" r="7" fill="#EE8E8A" stroke="none" opacity=".7"/>
+<circle cx="62" cy="114" r="4" fill="#1A1210"/><circle cx="88" cy="114" r="4" fill="#1A1210"/>
+<path d="M54 104 L68 106 M96 104 L82 106" stroke-width="3.5"/>
+<path d="M75 136 C64 128 50 130 46 140 C58 146 68 142 75 138 C82 142 92 146 104 140 C100 130 86 128 75 136 Z" fill="#FFFFFF"/>
+<path d="M60 144 H90 V160 C84 168 66 168 60 160 Z" fill="#FFFFFF"/><rect x="66" y="146" width="18" height="6" rx="2" fill="#1A1210"/>
+<path d="M70 118 C70 128 80 128 80 118" fill="#F2B391"/>
+<path d="M40 94 L44 26 C60 18 90 18 106 26 L110 94 Z" fill="#1A1210"/>
+<rect x="36" y="86" width="78" height="12" rx="3" fill="url(#o)"/>
+<path d="M75 36 L86 52 L75 70 L64 52 Z" fill="url(#o)"/>
+<path d="M75 26 C66 10 72 -2 84 2 C92 6 88 20 75 26 Z" fill="#D21F3C"/>
+</g></svg>

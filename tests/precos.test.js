@@ -72,11 +72,13 @@ t('mensagem cita confirmação e itens sob consulta', function () {
   assert.ok(/R\$\s78,00/.test(msg));
   assert.ok(/sob consulta/.test(msg));
   assert.ok(/não uma compra concluída/.test(msg));
-  assert.ok(/^Olá, Juh Cakes!/.test(msg));
+  assert.ok(/^Olá, Juh Cake’s!/.test(msg));
 });
-t('catálogo: sem preço inventado em itens não confirmados', function () {
+t('catálogo: sem preço inventado; contato real e e-mail/logo pendentes', function () {
   C.produtos.filter(function (p) { return p.categoria === 'travessas' || p.categoria === 'guirlandas'; })
     .forEach(function (p) { assert.strictEqual(p.precoCentavos, null, p.id); });
-  ['whatsapp', 'instagram', 'email'].forEach(function (k) { assert.strictEqual(C.contato[k], null); });
+  assert.ok(P.whatsappValido(C.contato.whatsapp), 'WhatsApp configurado e válido');
+  assert.strictEqual(C.contato.email, null);
+  assert.strictEqual(C.marca.logotipo, null);
 });
 console.log('\n' + ok + ' testes passaram.');

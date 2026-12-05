@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Natal à Mesa — Cardápio de Natal 2026</title>
-  <meta name="description" content="Coleção Natal à Mesa 2026: tortas especiais, rabanadas, guirlandas e travessas para a ceia. Monte sua seleção e peça a confirmação da encomenda.">
-  <meta name="theme-color" content="#691523">
+  <title>Natal à Mesa · Juh Cake’s — Cardápio de Natal 2026</title>
+  <meta name="description" content="Juh Cake’s · Coleção Natal à Mesa 2026: tortas especiais, rabanadas, guirlandas e travessas para a ceia. Monte sua seleção e peça a confirmação da encomenda.">
+  <meta name="theme-color" content="#7E0C20">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/natal.css">
   <script>
     document.documentElement.className += ' js';
     /* Pré-carrega a fonte de títulos só em http(s): em file:// o navegador bloqueia preload com CORS. */
@@ -16,6 +17,8 @@
       l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
       l.href = 'assets/fonts/fraunces-var.woff2';
       document.head.appendChild(l);
+      var l2 = l.cloneNode(); l2.href = 'assets/fonts/dancing-script-var.woff2';
+      document.head.appendChild(l2);
     }
   </script>
 </head>
@@ -35,15 +38,14 @@
   <a class="pular" href="#conteudo">Pular para o cardápio</a>
 
   <div class="aviso-prototipo" data-so-prototipo hidden>
-    <p>Protótipo · contato e logística pendentes. <a href="#pendencias">Ver lista</a></p>
+    <p>Versão para aprovação · alguns preços e detalhes ainda em confirmação. <a href="#pendencias">Ver lista</a></p>
   </div>
 
   <header class="topo" id="topo">
     <div class="topo__linha">
-      <a class="marca" href="#inicio" aria-label="Natal à Mesa, voltar ao início">
-        <svg class="marca__orn" aria-hidden="true"><use href="#orn-estrela"/></svg>
-        <span class="marca__nome" data-marca-nome hidden></span>
-        <span class="marca__colecao">Natal <em>à</em> Mesa</span>
+      <a class="marca" href="#inicio">
+        <span class="marca__nome" data-marca-nome>Juh Cake’s</span>
+        <span class="marca__slogan" data-marca-slogan>Cada fatia, um carinho</span>
       </a>
       <nav class="nav" aria-label="Categorias do cardápio">
         <ul class="nav__lista">
@@ -63,89 +65,136 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <!-- HERO -->
+    <!-- ABERTURA: vitrine de Natal -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo" data-secao>
-      <div class="hero__texto">
-        <p class="sobretitulo hero__sobre"><span>Coleção de Natal</span><span class="ponto" aria-hidden="true"></span><span>2026</span></p>
-        <h1 class="hero__titulo" id="hero-titulo"><span class="l1">Natal</span> <span class="l2"><em>à</em> Mesa</span></h1>
+      <div class="festao festao--topo" aria-hidden="true">
+        <img src="assets/decor/festao.svg" alt="" width="1000" height="230"><img src="assets/decor/festao.svg" alt="" width="1000" height="230"><img src="assets/decor/festao.svg" alt="" width="1000" height="230">
       </div>
-      <figure class="hero__foto">
-        <picture>
-          <source type="image/webp" srcset="assets/img/tortas-conjunto-480.webp 480w, assets/img/tortas-conjunto-800.webp 800w, assets/img/tortas-conjunto-1200.webp 1200w" sizes="(min-width: 1024px) 58vw, 100vw">
-          <img src="assets/img/tortas-conjunto-800.jpg" srcset="assets/img/tortas-conjunto-480.jpg 480w, assets/img/tortas-conjunto-800.jpg 800w, assets/img/tortas-conjunto-1200.jpg 1200w" sizes="(min-width: 1024px) 58vw, 100vw" width="1200" height="900" fetchpriority="high" decoding="async" alt="Torta cookie com Nutella cortada, mostrando o recheio de chocolate, à frente de um cheesecake coberto de frutas vermelhas">
-        </picture>
-        <figcaption>Torta cookie com Nutella e cheesecake de frutas vermelhas</figcaption>
-        <svg class="hero__ramo" aria-hidden="true"><use href="#orn-ramo"/></svg>
-      </figure>
-      <div class="hero__apoio">
-        <p class="hero__lede">Tortas especiais, rabanadas, guirlandas e travessas para a ceia. Escolha com calma, monte sua seleção e peça a confirmação da encomenda.</p>
-        <div class="hero__acoes">
-          <a class="btn btn--primario" href="#tortas">Explorar cardápio <svg aria-hidden="true"><use href="#ic-seta"/></svg></a>
+      <svg class="luzes luzes-d" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q240 78 480 8M480 8Q720 78 960 8M960 8Q1200 78 1440 8" fill="none" stroke="#2B1A14" stroke-width="2"/><g class="lamp l0" transform="translate(53 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(107 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(160 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(213 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(267 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(320 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(373 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(427 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(533 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(587 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(640 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(693 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l0" transform="translate(747 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(800 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(853 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(907 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(1013 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(1067 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(1120 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(1173 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(1227 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(1280 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(1333 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(1387 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g></svg><svg class="luzes luzes-m" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q98 42 195 8M195 8Q292 42 390 8" fill="none" stroke="#2B1A14" stroke-width="2"/><g class="lamp l0" transform="translate(32 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(65 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(98 25)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(130 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(162 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(228 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(260 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(292 25)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(325 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(358 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g></svg>
+      <img class="pendente p1 balanca" src="assets/decor/bola-vermelha.svg" alt="" aria-hidden="true" width="70" height="170">
+      <img class="pendente p2 balanca b2" src="assets/decor/bola-dourada.svg" alt="" aria-hidden="true" width="70" height="170">
+      <img class="pendente p3 balanca b3" src="assets/decor/bola-verde.svg" alt="" aria-hidden="true" width="70" height="170">
+      <img class="pendente p4 balanca b3" src="assets/decor/bola-dourada.svg" alt="" aria-hidden="true" width="70" height="170">
+      <img class="pendente p5 balanca" src="assets/decor/bola-vermelha.svg" alt="" aria-hidden="true" width="70" height="170">
+      <img class="floco cintila" style="left:6%;top:48%" src="assets/decor/floco.svg" alt="" aria-hidden="true" width="100" height="100">
+      <img class="floco cintila c2" style="left:44%;top:80%;width:16px" src="assets/decor/floco.svg" alt="" aria-hidden="true" width="100" height="100">
+      <img class="floco cintila c3" style="right:3%;top:30%;width:18px" src="assets/decor/floco.svg" alt="" aria-hidden="true" width="100" height="100">
+
+      <div class="hero__palco">
+        <p class="hero__sobre entra"><img src="assets/decor/estrela.svg" alt="" class="cintila" width="100" height="100"><span><span data-marca-nome>Juh Cake’s</span> apresenta<span class="hero__ano"> · Coleção 2026</span></span><img src="assets/decor/estrela.svg" alt="" class="cintila c2" width="100" height="100"></p>
+        <h1 class="hero__titulo entra d1" id="hero-titulo">Natal <em>à</em> Mesa</h1>
+        <div class="hero__cena">
+          <figure class="vitrine entra d2">
+            <picture>
+              <source type="image/webp" srcset="assets/img/tortas-conjunto-480.webp 480w, assets/img/tortas-conjunto-800.webp 800w, assets/img/tortas-conjunto-1200.webp 1200w" sizes="(min-width: 1100px) 40vw, 76vw">
+              <img src="assets/img/tortas-conjunto-800.jpg" srcset="assets/img/tortas-conjunto-480.jpg 480w, assets/img/tortas-conjunto-800.jpg 800w, assets/img/tortas-conjunto-1200.jpg 1200w" sizes="(min-width: 1100px) 40vw, 76vw" width="1200" height="900" fetchpriority="high" decoding="async" alt="Torta cookie com Nutella cortada, mostrando o recheio de chocolate, à frente de um cheesecake coberto de frutas vermelhas">
+            </picture>
+          </figure>
+          <img class="cena__laco entra d3" src="assets/decor/laco.svg" alt="" aria-hidden="true" width="220" height="170">
+          <img class="cena__azev a1" src="assets/decor/azevinho.svg" alt="" aria-hidden="true" width="160" height="110">
+          <img class="cena__azev a2" src="assets/decor/azevinho.svg" alt="" aria-hidden="true" width="160" height="110">
+          <img class="cena__quebra surge" src="assets/decor/quebra-nozes.svg" alt="" aria-hidden="true" width="150" height="340">
+          <img class="cena__noel surge" data-paralaxe="0.05" src="assets/decor/papai-noel.svg" alt="Ilustração de Papai Noel acenando" width="320" height="380">
+          <img class="cena__bengala surge" src="assets/decor/bengala.svg" alt="" aria-hidden="true" width="100" height="240">
+          <img class="cena__presentes surge" data-paralaxe="0.08" src="assets/decor/presentes.svg" alt="" aria-hidden="true" width="300" height="230">
         </div>
-        <ul class="hero__fatos" data-hero-fatos></ul>
+        <p class="hero__lede entra d2">Neste Natal, compartilhe carinho em cada fatia.</p>
+        <p class="hero__apoio entra d3">Uma coleção especial de sobremesas para transformar sua ceia em uma lembrança doce.</p>
+        <div class="hero__acoes entra d4">
+          <a class="btn btn--ouro" href="#tortas">Explorar cardápio <svg aria-hidden="true"><use href="#ic-seta"/></svg></a>
+          <a class="hero__whats" data-whatsapp-link href="https://wa.me/5521965576351" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <ul class="hero__fatos entra d4" data-hero-fatos></ul>
       </div>
+      <svg class="divisa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 40 220 96 360 74 C500 50 600 100 760 76 C900 54 1000 98 1150 72 C1280 50 1360 84 1440 64 V120 H0 Z" fill="#FFF4E2"/><path d="M0 84 C140 60 240 104 380 88 C520 70 640 110 780 92 C920 76 1040 108 1180 88 C1300 72 1380 96 1440 84" fill="none" stroke="#E4EBF0" stroke-width="3"/></svg>
     </section>
 
-    <!-- 01 TORTAS -->
-    <section class="secao secao--creme" id="tortas" aria-labelledby="tortas-titulo" data-secao>
+    <!-- 01 TORTAS: toalha de mesa -->
+    <section class="secao secao--creme secao--toalha" id="tortas" aria-labelledby="tortas-titulo" data-secao>
+      <img class="deco deco--galho-e" data-paralaxe="0.1" src="assets/decor/galho.svg" alt="" aria-hidden="true" width="540" height="300" loading="lazy">
+      <img class="deco deco--galho-d" data-paralaxe="0.1" src="assets/decor/galho.svg" alt="" aria-hidden="true" width="540" height="300" loading="lazy">
+      <img class="deco deco--bola-e balanca" src="assets/decor/bola-vermelha.svg" alt="" aria-hidden="true" width="70" height="170" loading="lazy">
+      <img class="deco deco--bola-d balanca b2" src="assets/decor/bola-dourada.svg" alt="" aria-hidden="true" width="70" height="170" loading="lazy">
       <div class="secao__cab revelar">
-        <p class="sobretitulo"><span class="num">01</span> Tortas especiais</p>
+        <p class="sobretitulo"><img src="assets/decor/estrela.svg" alt="" width="100" height="100" class="sobre__estrela cintila"> Tortas especiais</p>
         <h2 id="tortas-titulo">Para o centro <em>da mesa</em></h2>
         <p class="secao__intro">Três tortas para servir na ceia, com preço por unidade.</p>
       </div>
       <div class="tortas" data-lista="tortas"></div>
+      <img class="deco deco--presentes-t revelar" src="assets/decor/presentes.svg" alt="" aria-hidden="true" width="300" height="230" loading="lazy">
     </section>
 
-    <!-- 02 RABANADAS -->
-    <section class="secao secao--bordo" id="rabanadas" aria-labelledby="rabanadas-titulo" data-secao>
-      <svg class="secao__ramo" aria-hidden="true"><use href="#orn-ramo"/></svg>
+    <!-- transição: festão com luzes -->
+    <div class="faixa-festao" aria-hidden="true">
+      <div class="festao"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"></div>
+      <svg class="luzes luzes-faixa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q240 78 480 8M480 8Q720 78 960 8M960 8Q1200 78 1440 8" fill="none" stroke="#2B1A14" stroke-width="2"/><g class="lamp l0" transform="translate(53 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(107 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(160 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(213 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(267 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(320 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(373 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(427 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(533 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(587 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(640 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(693 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l0" transform="translate(747 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(800 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(853 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(907 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(1013 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(1067 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(1120 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(1173 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(1227 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(1280 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(1333 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(1387 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g></svg>
+    </div>
+
+    <!-- 02 RABANADAS: veludo vermelho -->
+    <section class="secao secao--bordo secao--veludo" id="rabanadas" aria-labelledby="rabanadas-titulo" data-secao>
+      <img class="deco deco--biscoito-1 revelar" src="assets/decor/biscoito-gengibre.svg" alt="" aria-hidden="true" width="180" height="210" loading="lazy">
+      <img class="deco deco--biscoito-2 revelar" src="assets/decor/biscoito-gengibre.svg" alt="" aria-hidden="true" width="180" height="210" loading="lazy">
+      <img class="deco deco--bengala-1" data-paralaxe="0.12" src="assets/decor/bengala.svg" alt="" aria-hidden="true" width="100" height="240" loading="lazy">
+      <img class="deco deco--bengala-2" data-paralaxe="0.08" src="assets/decor/bengala.svg" alt="" aria-hidden="true" width="100" height="240" loading="lazy">
       <div class="secao__cab revelar">
-        <p class="sobretitulo"><span class="num">02</span> Rabanadas</p>
+        <p class="sobretitulo"><img src="assets/decor/estrela.svg" alt="" width="100" height="100" class="sobre__estrela cintila"> Rabanadas</p>
         <h2 id="rabanadas-titulo">A rabanada <em>da ceia</em></h2>
         <p class="secao__intro">Tradicional ou recheada. A partir de 10 unidades do mesmo tipo, todas saem pelo preço menor.</p>
       </div>
       <div class="rabanadas" data-lista="rabanadas"></div>
       <p class="nota-faixa revelar">A faixa de preço vale para cada tipo separadamente: tradicionais e recheadas não se somam para chegar às 10 unidades.</p>
+      <svg class="divisa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C160 96 300 40 480 66 C660 92 780 44 960 68 C1140 92 1280 48 1440 70 V120 H0 Z" fill="#123826"/></svg>
     </section>
 
-    <!-- 03 GUIRLANDAS -->
-    <section class="secao secao--pinheiro" id="guirlandas" aria-labelledby="guirlandas-titulo" data-secao>
+    <!-- 03 GUIRLANDAS: noite de pinheiro -->
+    <section class="secao secao--pinheiro secao--noite" id="guirlandas" aria-labelledby="guirlandas-titulo" data-secao>
+      <svg class="ceu" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="ceu-estrela e0" cx="667" cy="194" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="268" cy="352" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="724" cy="467" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="481" cy="487" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1049" cy="88" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1370" cy="220" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="343" cy="58" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1255" cy="515" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1115" cy="200" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1323" cy="107" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1045" cy="219" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1113" cy="474" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="405" cy="421" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1021" cy="3" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="79" cy="197" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="200" cy="123" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1388" cy="2" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="285" cy="443" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="12" cy="43" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1321" cy="260" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="715" cy="479" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="99" cy="100" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1009" cy="76" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1036" cy="21" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="799" cy="315" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1073" cy="383" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1437" cy="63" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1369" cy="123" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="727" cy="383" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="850" cy="403" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1249" cy="57" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="526" cy="109" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1420" cy="299" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="546" cy="316" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="624" cy="111" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="388" cy="424" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="906" cy="54" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="37" cy="406" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="716" cy="369" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="815" cy="34" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="138" cy="396" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="537" cy="447" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="200" cy="151" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="42" cy="489" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="379" cy="85" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="873" cy="6" r="1" fill="#FFF6DC"/></svg>
+      <img class="deco deco--coroa" data-paralaxe="-0.12" src="assets/decor/coroa.svg" alt="" aria-hidden="true" width="500" height="500" loading="lazy">
+      <img class="deco deco--quebra revelar" src="assets/decor/quebra-nozes.svg" alt="" aria-hidden="true" width="150" height="340" loading="lazy">
+      <img class="deco deco--rena revelar" src="assets/decor/rena.svg" alt="" aria-hidden="true" width="240" height="280" loading="lazy">
       <div class="secao__cab revelar">
-        <p class="sobretitulo"><span class="num">03</span> Guirlandas</p>
+        <p class="sobretitulo"><img src="assets/decor/estrela.svg" alt="" width="100" height="100" class="sobre__estrela cintila"> Guirlandas</p>
         <h2 id="guirlandas-titulo">Uma coroa <em>doce</em> para a ceia</h2>
       </div>
       <div class="guirlandas" data-lista="guirlandas"></div>
+      <svg class="divisa" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 40 220 96 360 74 C500 50 600 100 760 76 C900 54 1000 98 1150 72 C1280 50 1360 84 1440 64 V120 H0 Z" fill="#FFF4E2"/><path d="M0 84 C140 60 240 104 380 88 C520 70 640 110 780 92 C920 76 1040 108 1180 88 C1300 72 1380 96 1440 84" fill="none" stroke="#E4EBF0" stroke-width="3"/></svg>
     </section>
 
-    <!-- 04 TRAVESSAS -->
-    <section class="secao secao--creme secao--travessas" id="travessas" aria-labelledby="travessas-titulo" data-secao>
+    <!-- 04 TRAVESSAS: mesa posta na neve -->
+    <section class="secao secao--creme secao--toalha secao--travessas" id="travessas" aria-labelledby="travessas-titulo" data-secao>
+      <img class="deco deco--arvore revelar" src="assets/decor/arvore.svg" alt="" aria-hidden="true" width="260" height="360" loading="lazy">
+      <img class="deco deco--boneco revelar" src="assets/decor/boneco-de-neve.svg" alt="" aria-hidden="true" width="220" height="300" loading="lazy">
+      <img class="deco deco--azev-t" src="assets/decor/azevinho.svg" alt="" aria-hidden="true" width="160" height="110" loading="lazy">
       <div class="secao__cab revelar">
-        <p class="sobretitulo"><span class="num">04</span> Travessas</p>
+        <p class="sobretitulo"><img src="assets/decor/estrela.svg" alt="" width="100" height="100" class="sobre__estrela cintila"> Travessas</p>
         <h2 id="travessas-titulo">Para servir <em>à colher</em></h2>
         <p class="secao__intro">Sobremesas em camadas, para levar à mesa. Nomes, tamanhos e valores estão em confirmação: guarde seu interesse e eles chegam com a resposta da confeitaria.</p>
       </div>
       <div class="travessas" data-lista="travessas"></div>
     </section>
 
-    <!-- COMO ENCOMENDAR -->
+    <!-- COMO ENCOMENDAR: etiquetas de presente -->
     <section class="como" aria-labelledby="como-titulo">
-      <svg class="como__fio" aria-hidden="true"><use href="#orn-fio"/></svg>
+      <div class="festao festao--como" aria-hidden="true"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"><img src="assets/decor/festao.svg" alt="" width="1000" height="230" loading="lazy"></div>
       <h2 id="como-titulo" class="como__titulo">Como encomendar</h2>
       <ol class="como__passos">
-        <li class="revelar"><span class="como__n">I</span><h3>Monte sua seleção</h3><p>Escolha os doces e as quantidades. O preço das rabanadas se ajusta sozinho a partir de 10 unidades de cada tipo.</p></li>
-        <li class="revelar"><span class="como__n">II</span><h3>Envie a lista</h3><p data-passo-envio>Copie a lista pronta e envie para a confeitaria pelo canal de atendimento.</p></li>
-        <li class="revelar"><span class="como__n">III</span><h3>Aguarde a confirmação</h3><p>Enviar a lista é um pedido de confirmação. Não é uma compra concluída nem um pagamento.</p></li>
+        <li class="etiqueta revelar"><span class="como__n">1</span><h3>Monte sua seleção</h3><p>Escolha os doces e as quantidades. O preço das rabanadas se ajusta sozinho a partir de 10 unidades de cada tipo.</p></li>
+        <li class="etiqueta revelar"><span class="como__n">2</span><h3>Envie a lista</h3><p data-passo-envio>Copie a lista pronta e envie para a confeitaria pelo canal de atendimento.</p></li>
+        <li class="etiqueta revelar"><span class="como__n">3</span><h3>Aguarde a confirmação</h3><p>Enviar a lista é um pedido de confirmação. A encomenda só vale depois da resposta da confeitaria.</p></li>
       </ol>
-      <button class="btn btn--primario" type="button" data-abrir-selecao aria-haspopup="dialog" aria-controls="gaveta">Ver sua seleção</button>
+      <button class="btn btn--ouro" type="button" data-abrir-selecao aria-haspopup="dialog" aria-controls="gaveta">Ver sua seleção</button>
+      <img class="deco deco--noel-como revelar" src="assets/decor/papai-noel.svg" alt="" aria-hidden="true" width="320" height="380" loading="lazy">
+      <img class="deco deco--presentes-como revelar" src="assets/decor/presentes.svg" alt="" aria-hidden="true" width="300" height="230" loading="lazy">
     </section>
   </main>
 
   <footer class="rodape">
     <div class="rodape__grade">
       <div class="rodape__marca">
-        <p class="rodape__colecao">Natal <em>à</em> Mesa</p>
-        <p class="rodape__ano">Coleção de Natal 2026</p>
-        <p class="rodape__nome" data-marca-nome hidden></p>
+        <p class="rodape__nome" data-marca-nome>Juh Cake’s</p>
+        <p class="rodape__slogan" data-marca-slogan>Cada fatia, um carinho</p>
+        <p class="rodape__colecao">Coleção Natal à Mesa 2026</p>
+        <a class="btn btn--ouro rodape__whats" data-whatsapp-link href="https://wa.me/5521965576351" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
       </div>
       <nav class="rodape__nav" aria-label="Cardápio (rodapé)">
         <h2>Cardápio</h2>
@@ -166,12 +215,12 @@
         <ul data-contato-lista></ul>
       </div>
       <div class="pendencias" id="pendencias" data-so-prototipo hidden>
-        <h2>Pendências deste protótipo</h2>
-        <p>Itens que dependem da confeitaria. No modo de publicação, o que estiver ausente não aparece.</p>
+        <h2>Em confirmação com a confeitaria</h2>
+        <p>Itens que ainda dependem da Juh Cake’s. No modo de publicação, esta lista não aparece.</p>
         <ul data-pendencias-lista></ul>
       </div>
     </div>
-    <p class="rodape__legal">Fotos dos produtos da confeitaria. Valores em reais.</p>
+    <p class="rodape__legal">Fotos reais dos produtos. Ilustrações criadas para esta coleção. Valores em reais.</p>
   </footer>
 
   <!-- Barra de seleção (mobile) -->

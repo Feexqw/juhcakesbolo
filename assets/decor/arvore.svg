@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360" role="img" aria-label="Árvore de Natal">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2F7A52"/><stop offset=".55" stop-color="#1F5B3F"/><stop offset="1" stop-color="#143D2A"/></linearGradient>
+<radialGradient id="s" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#D2A24C"/></radialGradient></defs>
+<g stroke="#4A2418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="114" y="312" width="32" height="40" fill="#6B3A22"/>
+<path d="M130 172 L238 312 C222 322 206 310 192 320 C176 310 160 324 144 314 C128 324 112 310 96 320 C82 310 66 322 52 312 C38 322 26 314 22 312 Z" fill="url(#g)"/>
+<path d="M130 106 L214 220 C200 228 186 218 172 226 C158 218 144 230 130 222 C116 230 102 218 88 226 C74 218 60 228 46 220 Z" fill="url(#g)"/>
+<path d="M130 40 L188 132 C176 140 164 130 152 138 C140 130 130 140 120 134 C108 140 96 130 84 138 C78 132 72 134 72 132 Z" fill="url(#g)"/>
+<path d="M90 150 C120 176 160 170 186 140" fill="none" stroke="#E2BC6E" stroke-width="4"/>
+<path d="M66 252 C110 290 170 284 212 244" fill="none" stroke="#E2BC6E" stroke-width="4"/>
+<g stroke-width="2.5"><circle cx="104" cy="190" r="10" fill="#D21F3C"/><circle cx="168" cy="196" r="10" fill="#E2BC6E"/><circle cx="132" cy="118" r="9" fill="#D21F3C"/><circle cx="80" cy="282" r="11" fill="#E2BC6E"/><circle cx="140" cy="262" r="11" fill="#D21F3C"/><circle cx="196" cy="286" r="11" fill="#F6EEDD"/><circle cx="110" cy="296" r="8" fill="#F6EEDD"/><circle cx="176" cy="240" r="8" fill="#D21F3C"/></g>
+<path d="M130 4 L140 28 L166 30 L146 46 L152 72 L130 58 L108 72 L114 46 L94 30 L120 28 Z" fill="url(#s)"/>
+</g></svg>

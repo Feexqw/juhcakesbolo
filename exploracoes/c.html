@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploração C — Conto de Natal · Juh Cake’s</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* C — Conto de Natal
+   VOZ: encantada, cinematográfica, nostálgica. IDEIA: a página de abertura de um livro de contos de Natal.
+   CENA: noite azul com estrelas, vilarejo nevado com janelas acesas, árvore e rena, e a torta real
+   emoldurada por uma guirlanda e banhada de luz quente, como a lareira da história. */
+body { background: #0B1A2C; }
+.topo { position: absolute; left: 0; right: 0; top: 0; color: var(--creme); }
+.marca b { color: var(--ouro-claro); }
+.btn-sel { background: rgba(255,244,226,.12); color: var(--creme); box-shadow: inset 0 0 0 1px rgba(246,223,166,.5); }
+.btn-sel i { background: var(--ouro); color: #0B1A2C; }
+
+.conto { position: relative; overflow: hidden; min-height: 920px; color: var(--creme);
+  background: linear-gradient(180deg, #081525 0%, #0F2740 40%, #23465E 72%, #3D5B70 100%); }
+.paisagem { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camada { will-change: transform; }
+.lua { filter: blur(.3px); }
+.ceu-estrela { transform-box: fill-box; transform-origin: center; animation: cintila 3.4s ease-in-out infinite; }
+.ceu-estrela.e1 { animation-delay: -1.2s; } .ceu-estrela.e2 { animation-delay: -2.3s; }
+.janela-acesa { animation: vela 5s ease-in-out infinite; } .janela-acesa:nth-of-type(2n) { animation-delay: -2s; }
+@keyframes vela { 0%, 100% { opacity: 1; } 45% { opacity: .78; } 55% { opacity: .95; } }
+
+/* neve caindo: poucos flocos, só transform */
+.neve-cai { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.neve-cai i { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .8; animation: cai linear infinite; }
+@keyframes cai { to { transform: translate3d(30px, 960px, 0); } }
+
+.palco { position: relative; z-index: 6; max-width: 1340px; margin: 0 auto; padding: 150px clamp(1.1rem, 4vw, 3rem) 140px; display: grid; gap: 2.5rem; }
+.texto { max-width: 560px; }
+.sobre { font-size: .78rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--ouro-claro); }
+.sobre::before { content: ''; display: inline-block; width: 36px; height: 1px; background: currentColor; vertical-align: middle; margin-right: .8rem; }
+h1 { font-family: var(--f-titulo); font-weight: 300; font-size: clamp(3.8rem, 2rem + 7vw, 8.2rem); line-height: .86; letter-spacing: -.035em; margin-top: 1.1rem; font-variation-settings: 'opsz' 144; text-shadow: 0 0 50px rgba(255, 200, 120, .25); }
+h1 em { display: inline-block; font-family: var(--f-marca); font-style: normal; font-weight: 600; font-size: .55em; color: var(--ouro); transform: translateY(-.15em); margin: 0 .04em; }
+h1 span { display: block; padding-left: .9em; }
+.lede { margin-top: 1.4rem; font-family: var(--f-titulo); font-style: italic; font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); line-height: 1.3; color: #FFEFD6; }
+.apoio { margin-top: .8rem; font-size: 1.05rem; line-height: 1.6; color: #D6DFE8; max-width: 38ch; }
+.acoes { margin-top: 1.9rem; display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+.cta { background: linear-gradient(180deg, #F6DFA6, #D9AE5C); color: #2B1608; box-shadow: 0 0 0 6px rgba(246,223,166,.14), 0 18px 40px -14px rgba(255,190,100,.6); }
+.cta-2 { color: var(--creme); }
+.fatos { margin-top: 1.5rem; display: flex; gap: .5rem 1.4rem; flex-wrap: wrap; font-size: .9rem; color: #D6DFE8; }
+.fatos b { color: var(--ouro-claro); font-weight: 600; }
+
+/* a torta como protagonista da cena */
+.lareira { position: relative; width: min(88vw, 520px); aspect-ratio: 1; justify-self: center; }
+.lareira::before { content: ''; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 186, 92, .55) 0%, rgba(255, 150, 60, .18) 38%, transparent 68%); animation: respira 6s ease-in-out infinite; }
+.medalhao { position: absolute; inset: 13%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px #E2BC6E, 0 0 0 9px #7A5418, 0 30px 60px rgba(0,0,0,.6); }
+.medalhao img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.32) translateY(2%); }
+.coroa { position: absolute; inset: 0; width: 100%; filter: drop-shadow(0 16px 20px rgba(0,0,0,.45)); }
+.lareira .laco { position: absolute; width: 34%; left: 33%; bottom: -1%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+.lareira .noel { position: absolute; width: 40%; left: -26%; bottom: -6%; filter: drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+.selo-foto { position: absolute; right: -4%; top: 10%; padding: .55rem .9rem; border-radius: 999px; background: rgba(8,21,37,.75); border: 1px solid rgba(246,223,166,.45); font-size: .78rem; color: var(--ouro-claro); white-space: nowrap; }
+
+@media (min-width: 1100px) {
+  .palco { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-top: 140px; padding-bottom: 170px; }
+  .lareira { justify-self: end; margin-right: 3%; }
+}
+@media (max-width: 1099px) {
+  .conto { min-height: 0; }
+  .palco { padding-top: 110px; padding-bottom: 150px; text-align: center; }
+  .texto { margin: 0 auto; } .sobre::before { display: none; }
+  h1 span { padding-left: 0; } .apoio { margin-left: auto; margin-right: auto; }
+  .acoes, .fatos { justify-content: center; }
+  .lareira { order: -1; width: min(78vw, 420px); margin-top: .5rem; }
+  .lareira .noel { width: 38%; left: -12%; bottom: -10%; }
+  .selo-foto { right: -2%; top: 2%; }
+  .palco { padding-bottom: 250px; }
+  .dec-arvore { height: 230px !important; right: -4% !important; bottom: 20px !important; }
+  .dec-rena { height: 130px !important; right: 34% !important; bottom: 14px !important; }
+  .dec-boneco { height: 140px !important; left: 4% !important; bottom: 22px !important; }
+  .dec-pres { display: none; }
+  .paisagem { top: auto; bottom: 0; height: 560px; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#"><b>Juh Cake’s</b><small>Cada fatia, um carinho</small></a>
+  <nav class="nav" aria-label="Categorias"><a href="../index.html#tortas">Tortas</a><a href="../index.html#rabanadas">Rabanadas</a><a href="../index.html#guirlandas">Guirlandas</a><a href="../index.html#travessas">Travessas</a></nav>
+  <a class="btn-sel" href="../index.html">Sua seleção <i>0</i></a>
+</header>
+<section class="conto" aria-labelledby="t">
+  <svg class="paisagem" viewBox="0 0 1440 920" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lua" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF8E6"/><stop offset=".55" stop-color="#FFF3D2"/><stop offset="1" stop-color="#FFE9B8"/></radialGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3D2" stop-opacity=".45"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="nevelonge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA7BC"/><stop offset="1" stop-color="#5E7891"/></linearGradient>
+      <linearGradient id="nevemeio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6D5E2"/><stop offset="1" stop-color="#93ABC0"/></linearGradient>
+      <linearGradient id="neveperto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6EE"/></linearGradient>
+    </defs>
+    <g class="camada" data-v="0.05">
+      <circle class="ceu-estrela e0" cx="667" cy="194" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="268" cy="352" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="724" cy="467" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="481" cy="487" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1049" cy="88" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1370" cy="220" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="343" cy="58" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1255" cy="515" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1115" cy="200" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1323" cy="107" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1045" cy="219" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1113" cy="474" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="405" cy="421" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1021" cy="3" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="79" cy="197" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="200" cy="123" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1388" cy="2" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="285" cy="443" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="12" cy="43" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1321" cy="260" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="715" cy="479" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="99" cy="100" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1009" cy="76" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1036" cy="21" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="799" cy="315" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="1073" cy="383" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1437" cy="63" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1369" cy="123" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="727" cy="383" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="850" cy="403" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="1249" cy="57" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="526" cy="109" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="1420" cy="299" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="546" cy="316" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="624" cy="111" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="388" cy="424" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="906" cy="54" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="37" cy="406" r="2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="716" cy="369" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="815" cy="34" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="138" cy="396" r="2.6" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="537" cy="447" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="200" cy="151" r="1.5" fill="#FFF6DC"/><circle class="ceu-estrela e1" cx="42" cy="489" r="1.2" fill="#FFF6DC"/><circle class="ceu-estrela e2" cx="379" cy="85" r="1" fill="#FFF6DC"/><circle class="ceu-estrela e0" cx="873" cy="6" r="1" fill="#FFF6DC"/>
+      <circle cx="1180" cy="150" r="170" fill="url(#halo)"/>
+      <circle class="lua" cx="1180" cy="150" r="58" fill="url(#lua)"/>
+      <circle cx="1162" cy="138" r="10" fill="#F1E2BD" opacity=".6"/><circle cx="1200" cy="170" r="7" fill="#F1E2BD" opacity=".5"/>
+    </g>
+    <g class="camada" data-v="0.12">
+      <path d="M0 760 C200 730 380 730 560 700 C740 670 860 590 1020 590 C1180 590 1300 560 1440 570 V920 H0 Z" fill="url(#nevelonge)"/>
+      <g fill="#2A4157">
+        <path d="M820 640 l26 -40 l26 40 z M850 640 l30 -52 l30 52 z M1320 576 l24 -42 l24 42 z M1290 582 l18 -30 l18 30 z"/>
+      </g>
+    </g>
+    <g class="camada" data-v="0.22">
+      <path d="M0 820 C220 800 420 800 620 770 C820 740 960 690 1140 690 C1280 690 1380 680 1440 684 V920 H0 Z" fill="url(#nevemeio)"/>
+      <!-- vilarejo -->
+      <g transform="translate(980 600) scale(.8)">
+        <path d="M0 110 V54 L46 14 L92 54 V110 Z" fill="#24384C"/><path d="M-8 58 L46 8 L100 58 L92 62 L46 22 L0 62 Z" fill="#FFFFFF"/>
+        <rect class="janela-acesa" x="18" y="66" width="18" height="20" rx="2" fill="#FFC56B"/><rect class="janela-acesa" x="56" y="66" width="18" height="20" rx="2" fill="#FFB24F"/>
+        <path d="M100 110 V72 L132 44 L164 72 V110 Z" fill="#1E3042"/><path d="M94 76 L132 40 L170 76 L164 80 L132 52 L100 80 Z" fill="#FFFFFF"/>
+        <rect class="janela-acesa" x="122" y="80" width="20" height="18" rx="2" fill="#FFC56B"/>
+        <path d="M-80 120 V84 L-50 58 L-20 84 V120 Z" fill="#1E3042"/><path d="M-86 88 L-50 52 L-14 88 L-20 92 L-50 64 L-80 92 Z" fill="#FFFFFF"/>
+        <rect class="janela-acesa" x="-60" y="92" width="18" height="16" rx="2" fill="#FFB24F"/>
+        <rect x="64" y="20" width="10" height="26" fill="#1A2836"/>
+      </g>
+      <g transform="translate(700 690) scale(.7)">
+        <path d="M0 90 V50 L36 18 L72 50 V90 Z" fill="#24384C"/><path d="M-6 54 L36 12 L78 54 L72 58 L36 26 L0 58 Z" fill="#FFFFFF"/>
+        <rect class="janela-acesa" x="26" y="58" width="20" height="20" rx="2" fill="#FFC56B"/>
+      </g>
+    </g>
+    <g class="camada" data-v="0.34">
+      <path d="M0 860 C240 840 460 850 680 830 C900 810 1060 780 1260 786 C1350 790 1410 788 1440 786 V920 H0 Z" fill="url(#neveperto)"/>
+      <path d="M0 872 C240 852 460 862 680 842 C900 822 1060 792 1260 798 C1350 802 1410 800 1440 798" fill="none" stroke="#DCE6EE" stroke-width="3"/>
+    </g>
+  </svg>
+  <img data-v="0.28" class="camada dec-arvore" src="../assets/decor/arvore.svg" alt="" aria-hidden="true" style="position:absolute;z-index:3;right:1%;bottom:70px;height:46%;">
+  <img class="camada dec-rena" data-v="0.3" src="../assets/decor/rena.svg" alt="" aria-hidden="true" style="position:absolute;z-index:4;right:17%;bottom:24px;height:19%;">
+  <img class="camada dec-pres" data-v="0.32" src="../assets/decor/presentes.svg" alt="" aria-hidden="true" style="position:absolute;z-index:4;right:30%;bottom:20px;height:12%;">
+  <img class="camada dec-boneco" data-v="0.32" src="../assets/decor/boneco-de-neve.svg" alt="" aria-hidden="true" style="position:absolute;z-index:4;left:40%;bottom:40px;height:17%;">
+  <div class="neve-cai" aria-hidden="true"><i style="left:23.6%;animation-duration:9.7s;animation-delay:-6.3s;transform:scale(0.61);opacity:0.43"></i><i style="left:40.2%;animation-duration:15.4s;animation-delay:-12.8s;transform:scale(1.04);opacity:0.50"></i><i style="left:53.7%;animation-duration:10.9s;animation-delay:-2.8s;transform:scale(0.57);opacity:0.50"></i><i style="left:92.7%;animation-duration:14.8s;animation-delay:-12.9s;transform:scale(1.06);opacity:0.49"></i><i style="left:31.0%;animation-duration:13.4s;animation-delay:-11.7s;transform:scale(1.10);opacity:0.80"></i><i style="left:8.7%;animation-duration:13.2s;animation-delay:-10.7s;transform:scale(0.85);opacity:0.48"></i><i style="left:47.4%;animation-duration:9.6s;animation-delay:-15.0s;transform:scale(1.11);opacity:0.65"></i><i style="left:30.0%;animation-duration:15.4s;animation-delay:-9.2s;transform:scale(1.12);opacity:0.78"></i><i style="left:50.8%;animation-duration:11.9s;animation-delay:-9.6s;transform:scale(0.80);opacity:0.47"></i><i style="left:30.5%;animation-duration:14.7s;animation-delay:-0.7s;transform:scale(0.53);opacity:0.68"></i><i style="left:28.0%;animation-duration:12.7s;animation-delay:-7.5s;transform:scale(0.74);opacity:0.85"></i><i style="left:19.6%;animation-duration:11.9s;animation-delay:-3.2s;transform:scale(0.94);opacity:0.52"></i><i style="left:35.6%;animation-duration:14.2s;animation-delay:-5.1s;transform:scale(0.89);opacity:0.81"></i><i style="left:10.1%;animation-duration:9.4s;animation-delay:-3.7s;transform:scale(1.04);opacity:0.68"></i><i style="left:23.7%;animation-duration:11.3s;animation-delay:-2.8s;transform:scale(0.82);opacity:0.42"></i><i style="left:69.7%;animation-duration:15.3s;animation-delay:-15.3s;transform:scale(1.01);opacity:0.83"></i></div>
+
+  <div class="palco">
+    <div class="texto">
+      <p class="sobre entra">Era uma vez, na Juh Cake’s…</p>
+      <h1 id="t" class="entra d1">Natal <em>à</em><span>Mesa</span></h1>
+      <p class="lede entra d2">Neste Natal, compartilhe carinho em cada fatia.</p>
+      <p class="apoio entra d3">Uma coleção especial de sobremesas para transformar sua ceia em uma lembrança doce.</p>
+      <div class="acoes entra d4">
+        <a class="cta" href="../index.html#tortas">Explorar cardápio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a class="cta-2" href="https://wa.me/5521965576351" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <p class="fatos entra d4"><span><b>Tortas</b> a partir de R$ 190,00</span><span><b>Rabanadas</b> a partir de R$ 6,50/un.</span></p>
+    </div>
+    <div class="lareira entra d2">
+      <div class="medalhao"><picture><source type="image/webp" srcset="../assets/img/cookie-nutella-800.webp 800w, ../assets/img/cookie-nutella-1200.webp 1200w" sizes="(min-width:1100px) 32vw, 70vw"><img src="../assets/img/cookie-nutella-800.jpg" width="1200" height="900" alt="Torta cookie com Nutella com uma fatia retirada, mostrando o recheio" fetchpriority="high"></picture></div>
+      <img class="coroa" src="../assets/decor/coroa.svg" alt="" aria-hidden="true">
+      <img class="laco" src="../assets/decor/laco.svg" alt="" aria-hidden="true">
+      <img class="noel surge" src="../assets/decor/papai-noel.svg" alt="Ilustração de Papai Noel acenando">
+      <span class="selo-foto">Torta cookie com Nutella · R$ 190</span>
+    </div>
+  </div>
+</section>
+<p class="rotulo-exp">Exploração C · Conto de Natal</p>
+<script>
+{
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const camadas = [...document.querySelectorAll('.camada[data-v]')];
+  if (!reduz && camadas.length) {
+    let alvoX = 0, x = 0, y = 0, pedido = false;
+    const aplicar = () => {
+      pedido = false; x += (alvoX - x) * .12;
+      camadas.forEach(c => { const v = +c.dataset.v; c.style.transform = `translate3d(${(x * v * 40).toFixed(1)}px, ${(y * v).toFixed(1)}px, 0)`; });
+      if (Math.abs(alvoX - x) > .001) pedir();
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(aplicar); } };
+    addEventListener('scroll', () => { y = scrollY; pedir(); }, { passive: true });
+    if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { alvoX = (e.clientX / innerWidth - .5); pedir(); }, { passive: true });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Rena">
+<defs><radialGradient id="c" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#B07A4E"/><stop offset="1" stop-color="#7E5132"/></radialGradient></defs>
+<g stroke="#4A2418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#E6C796">
+<path d="M92 72 C80 48 70 30 54 14 L62 10 C74 22 82 34 88 48 C90 34 92 22 90 8 L98 8 C102 26 100 46 98 62 Z"/>
+<path d="M78 46 C66 42 54 44 44 36 L48 30 C58 36 68 36 80 38 Z"/>
+<path d="M148 72 C160 48 170 30 186 14 L178 10 C166 22 158 34 152 48 C150 34 148 22 150 8 L142 8 C138 26 140 46 142 62 Z"/>
+<path d="M162 46 C174 42 186 44 196 36 L192 30 C182 36 172 36 160 38 Z"/>
+</g>
+<path d="M84 210 C82 240 78 262 74 280 L166 280 C162 262 158 240 156 210 Z" fill="url(#c)"/>
+<path d="M60 92 C40 84 30 94 36 106 C46 112 62 108 72 104 Z" fill="url(#c)"/><path d="M180 92 C200 84 210 94 204 106 C194 112 178 108 168 104 Z" fill="url(#c)"/>
+<path d="M120 60 C152 60 176 84 174 124 C172 170 150 210 120 212 C90 210 68 170 66 124 C64 84 88 60 120 60 Z" fill="url(#c)"/>
+<path d="M120 150 C144 150 156 168 154 186 C150 206 136 214 120 214 C104 214 90 206 86 186 C84 168 96 150 120 150 Z" fill="#E8C9A0"/>
+<ellipse cx="120" cy="160" rx="20" ry="14" fill="#3A2218"/><ellipse cx="114" cy="155" rx="6" ry="3.5" fill="#FFFFFF" stroke="none" opacity=".5"/>
+<path d="M110 192 C116 198 124 198 130 192" fill="none"/>
+<ellipse cx="96" cy="118" rx="8" ry="10" fill="#2B1A14"/><ellipse cx="144" cy="118" rx="8" ry="10" fill="#2B1A14"/>
+<circle cx="99" cy="114" r="3" fill="#FFFFFF" stroke="none"/><circle cx="147" cy="114" r="3" fill="#FFFFFF" stroke="none"/>
+<circle cx="84" cy="146" r="9" fill="#EE8E8A" stroke="none" opacity=".45"/><circle cx="156" cy="146" r="9" fill="#EE8E8A" stroke="none" opacity=".45"/>
+<path d="M78 222 C100 236 140 236 162 222 L164 240 C140 254 100 254 76 240 Z" fill="#C2193A"/>
+<path d="M90 228 L92 246 M110 232 L110 250 M130 232 L130 250 M150 228 L148 246" stroke="#D8B26A" stroke-width="3"/>
+<circle cx="120" cy="258" r="12" fill="#E2BC6E"/><path d="M114 260 H126" stroke-width="2.5"/>
+</g></svg>

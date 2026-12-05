@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" role="img" aria-label="Papai Noel acenando">
+  <defs>
+    <linearGradient id="casaco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D21F3C"/><stop offset="1" stop-color="#9C1028"/></linearGradient>
+    <linearGradient id="gorro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E02842"/><stop offset="1" stop-color="#A3122B"/></linearGradient>
+    <radialGradient id="pele" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBD9BF"/><stop offset="1" stop-color="#EDB896"/></radialGradient>
+    <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6ECF1"/></linearGradient>
+  </defs>
+  <g stroke="#4A2418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- corpo -->
+    <path d="M36 380 C38 300 82 252 160 250 C238 252 282 300 284 380 Z" fill="url(#casaco)"/>
+    <path d="M214 262 C250 284 270 320 276 380 L232 380 C232 330 226 296 214 262 Z" fill="#8A0D23" stroke="none" opacity=".55"/>
+    <!-- braço acenando -->
+    <path d="M232 284 C258 262 268 226 272 192 L300 198 C298 240 286 282 252 314 Z" fill="url(#casaco)"/>
+    <rect x="262" y="176" width="44" height="24" rx="12" fill="url(#pelo)" transform="rotate(8 284 188)"/>
+    <path d="M266 180 C258 160 262 134 280 130 C296 128 302 144 298 158 L306 150 C314 146 318 156 312 164 L302 182 Z" fill="#1F5B3F"/>
+    <!-- barba -->
+    <path d="M92 168 C82 214 98 268 128 296 C140 308 152 314 160 314 C168 314 180 308 192 296 C222 268 238 214 228 168 Z" fill="url(#pelo)"/>
+    <g fill="none" stroke="#C9D4DC" stroke-width="2.2">
+      <path d="M118 238 C122 254 132 266 140 270"/><path d="M202 238 C198 254 188 266 180 270"/><path d="M160 262 C158 280 160 292 162 300"/><path d="M104 206 C106 222 112 232 118 238"/><path d="M216 206 C214 222 208 232 202 238"/>
+    </g>
+    <!-- rosto -->
+    <ellipse cx="160" cy="168" rx="56" ry="54" fill="url(#pele)"/>
+    <circle cx="120" cy="182" r="13" fill="#EE8E8A" stroke="none" opacity=".55"/>
+    <circle cx="200" cy="182" r="13" fill="#EE8E8A" stroke="none" opacity=".55"/>
+    <!-- olhos sorrindo -->
+    <path d="M128 164 C134 156 144 156 150 164" fill="none" stroke-width="3.5"/>
+    <path d="M170 164 C176 156 186 156 192 164" fill="none" stroke-width="3.5"/>
+    <!-- sobrancelhas -->
+    <path d="M124 146 C132 136 146 136 152 144 C146 148 132 150 124 146 Z" fill="#FFFFFF"/>
+    <path d="M196 146 C188 136 174 136 168 144 C174 148 188 150 196 146 Z" fill="#FFFFFF"/>
+    <!-- bigode e nariz -->
+    <path d="M160 196 C148 186 124 186 112 200 C116 214 138 218 160 206 C182 218 204 214 208 200 C196 186 172 186 160 196 Z" fill="#FFFFFF"/>
+    <path d="M150 212 C154 220 166 220 170 212" fill="#B5383F"/>
+    <ellipse cx="160" cy="186" rx="13" ry="11" fill="#E8867F"/>
+    <ellipse cx="156" cy="182" rx="4" ry="3" fill="#FFFFFF" stroke="none" opacity=".7"/>
+    <!-- gorro -->
+    <path d="M100 126 C104 74 136 44 182 44 C226 46 256 74 270 112 C258 110 248 102 238 92 C232 110 226 118 220 126 Z" fill="url(#gorro)"/>
+    <path d="M182 44 C226 46 256 74 270 112 C258 110 248 102 238 92 C228 70 210 54 182 44 Z" fill="#8A0D23" stroke="none" opacity=".45"/>
+    <rect x="92" y="114" width="136" height="34" rx="17" fill="url(#pelo)"/>
+    <g fill="none" stroke="#C9D4DC" stroke-width="2"><path d="M112 128 C116 134 122 136 128 134"/><path d="M150 126 C154 132 160 134 166 132"/><path d="M190 128 C194 134 200 136 206 134"/></g>
+    <circle cx="272" cy="116" r="18" fill="url(#pelo)"/>
+    <!-- detalhes do casaco -->
+    <path d="M150 300 L150 380 L170 380 L170 300" fill="#FFFFFF"/>
+    <circle cx="160" cy="336" r="5" fill="#D8B26A"/>
+    <circle cx="160" cy="362" r="5" fill="#D8B26A"/>
+  </g>
+</svg>

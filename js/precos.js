@@ -136,11 +136,11 @@
         l.push(txt);
       });
       l.push('');
-      l.push('Total dos itens com preço: ' + formatarBRL(resumo.totalCentavos));
+      l.push('Total parcial (itens com preço): ' + formatarBRL(resumo.totalCentavos));
     }
     if (resumo.sobConsulta.length) {
       l.push('');
-      l.push('Tenho interesse também (preço sob consulta, fora do total):');
+      l.push('Tenho interesse também (valor sob consulta, fora do total parcial):');
       resumo.sobConsulta.forEach(function (it) {
         l.push('• ' + it.quantidade + '× ' + nomeExibicao(it.produto));
       });

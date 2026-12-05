@@ -106,7 +106,8 @@ async def main():
         n_consulta = await pg.locator('#gaveta .lista-sel--consulta .linha-sel').count()
         ok('itens sob consulta em lista separada', n_consulta == 2, str(n_consulta))
         ok('total ignora sob consulta (R$ 100,00)', await total_gaveta(pg) == 'R$ 100,00', await total_gaveta(pg))
-        ok('sem WhatsApp configurado: nenhum link wa.me', await pg.locator('#gaveta a[href*="wa.me"]').count() == 0)
+        href0 = await pg.get_attribute('#gaveta a[href*="wa.me"]', 'href')
+        ok('WhatsApp da confeitaria: link wa.me na gaveta', bool(href0) and href0.startswith('https://wa.me/5521965576351?text='), (href0 or '')[:44])
         await pg.click('#gaveta [data-copiar]')
         await pg.wait_for_timeout(300)
         clip = await pg.evaluate("navigator.clipboard.readText()")
@@ -156,33 +157,44 @@ async def main():
         vis = await pg.evaluate("[...document.querySelectorAll('[data-so-prototipo]')].some(e=>!e.hidden)")
         ok('modo publicação esconde pendências', not vis)
         vis2 = await pg.evaluate("!document.querySelector('[data-logistica]').hidden || !document.querySelector('[data-contato]').hidden")
-        ok('modo publicação: logística/contato ausentes ficam ocultos', not vis2)
+        ok('modo publicação: logística e contato configurados aparecem', vis2)
         ok('sem erros de console', not erros, '; '.join(erros))
         await ctx.close()
 
-        # --- WhatsApp configurado (catálogo alterado em memória; interceptação requer http) ---
+        # --- Sem WhatsApp (catálogo alterado em memória; interceptação requer http) ---
         if URL.startswith('http'):
             ctx2 = await b.new_context(viewport={'width': 1280, 'height': 900})
             pg2 = await ctx2.new_page()
             async def rota(route):
                 resp = await route.fetch()
-                corpo = (await resp.text()).replace("whatsapp: null,", "whatsapp: '5521999999999',")
+                corpo = (await resp.text()).replace("whatsapp: '5521965576351',", "whatsapp: null,")
                 await route.fulfill(response=resp, body=corpo)
             await pg2.route('**/catalogo.js', rota)
             await pg2.goto(URL, wait_until='networkidle')
             await pg2.click('#p-torta-raffaello [data-adicionar]')
-            await pg2.click('#p-guirlandas-colecao [data-adicionar]')
             await pg2.click('.topo [data-abrir-selecao]')
-            from urllib.parse import unquote
-            href = await pg2.get_attribute('#gaveta a[href*="wa.me"]', 'href')
-            ok('WhatsApp configurado: link wa.me com número', href and href.startswith('https://wa.me/5521999999999?text='), href[:45] if href else '')
-            txt = unquote(href.split('?text=')[1]) if href else ''
-            ok('mensagem do WhatsApp: produtos, total e sob consulta', 'Torta Raffaello' in txt and 'R$' in txt and 'Guirlandas de Natal' in txt and 'não uma compra concluída' in txt)
-            ok('WhatsApp abre em nova aba com rel=noopener', await pg2.get_attribute('#gaveta a[href*="wa.me"]', 'rel') == 'noopener')
-            ok('contato aparece no rodapé quando configurado', not await pg2.evaluate("document.querySelector('[data-contato]').hidden"))
+            ok('sem WhatsApp: nenhum link wa.me na gaveta', await pg2.locator('#gaveta a[href*="wa.me"]').count() == 0)
+            ok('sem WhatsApp: copiar lista vira a ação principal', await pg2.locator('#gaveta .btn--primario[data-copiar]').count() == 1)
+            ok('sem WhatsApp: links de WhatsApp da página ficam ocultos', await pg2.evaluate("[...document.querySelectorAll('[data-whatsapp-link]')].every(e => e.hidden)"))
             await ctx2.close()
         else:
-            print('(teste de WhatsApp configurado roda apenas via http)')
+            print('(teste sem WhatsApp roda apenas via http)')
+
+        # --- Mensagem do WhatsApp configurado ---
+        ctx6 = await b.new_context(viewport={'width': 1280, 'height': 900})
+        pg6 = await ctx6.new_page()
+        await pg6.goto(URL, wait_until='networkidle')
+        await pg6.click('#p-torta-raffaello [data-adicionar]')
+        await pg6.click('#p-guirlandas-colecao [data-adicionar]')
+        await pg6.click('.topo [data-abrir-selecao]')
+        from urllib.parse import unquote
+        href = await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'href')
+        txt = unquote(href.split('?text=')[1]) if href else ''
+        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cake’s!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Guirlandas de Natal' in txt and 'não uma compra concluída' in txt, txt[:60])
+        ok('WhatsApp abre em nova aba com rel=noopener', await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'rel') == 'noopener')
+        ok('rodapé: WhatsApp, Instagram e mapa', await pg6.locator('[data-contato-lista] a').count() == 3)
+        ok('abertura: link do WhatsApp visível', await pg6.locator('.hero [data-whatsapp-link]:not([hidden])').count() == 1)
+        await ctx6.close()
 
         # --- Clipboard indisponível: cópia manual ---
         ctx3 = await b.new_context(viewport={'width': 390, 'height': 844})

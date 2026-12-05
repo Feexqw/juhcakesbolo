@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal à Mesa V2 · Explorações</title>
+<style>
+@font-face { font-family: 'Fraunces'; src: url('../assets/fonts/fraunces-var.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Instrument Sans'; src: url('../assets/fonts/instrument-sans-var.woff2') format('woff2'); font-weight: 400 700; }
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 'Instrument Sans',system-ui,sans-serif;background:#F3E6CF;color:#3A1E16}
+header{padding:28px max(4vw,16px) 8px;max-width:1500px;margin:0 auto}
+h1{font:400 clamp(30px,4vw,46px)/1.05 'Fraunces',Georgia,serif;margin:0}
+header p{margin:.5rem 0 0;max-width:70ch;color:#6B4A3C}
+.abas{display:flex;flex-wrap:wrap;gap:8px;padding:18px max(4vw,16px);max-width:1500px;margin:0 auto}
+.abas button{min-height:46px;padding:.6rem 1.1rem;border-radius:999px;border:1px solid #B3122E;background:#fff;color:#B3122E;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer}
+.abas button[aria-selected=true]{background:#B3122E;color:#FFF4E2}
+.abas button:focus-visible{outline:3px solid #1F5B3F;outline-offset:3px}
+.palco{max-width:1500px;margin:0 auto;padding:0 max(4vw,16px) 40px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.tela{background:#2b1a14;border-radius:12px;padding:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.tela p{color:#F3E6CF;font-size:13px;margin:0 0 8px 4px}
+.desk{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;border-radius:6px;background:#fff}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.mob iframe{display:block;width:390px;max-width:100%;height:760px;border:0;border-radius:6px;background:#fff}
+.nota{margin-top:10px;font-size:15px;color:#6B4A3C}
+.nota b{color:#3A1E16}
+@media(min-width:1180px){.palco{grid-template-columns:minmax(0,1fr) 410px;align-items:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Natal à Mesa V2: três aberturas para aprovar</h1>
+  <p>Cada opção usa as fotos reais dos doces e as ilustrações desenhadas para a Juh Cake’s, com as animações ligadas. Escolha uma direção (ou uma combinação) antes de expandir para o resto do cardápio.</p>
+</header>
+<div class="abas" role="tablist" aria-label="Explorações">
+  <button role="tab" id="t-a" aria-selected="true" aria-controls="painel" data-x="a">A · Natal Clássico Encantado</button>
+  <button role="tab" id="t-b" aria-selected="false" aria-controls="painel" data-x="b" tabindex="-1">B · Confeitaria do Papai Noel</button>
+  <button role="tab" id="t-c" aria-selected="false" aria-controls="painel" data-x="c" tabindex="-1">C · Conto de Natal</button>
+</div>
+<main class="palco" id="painel" role="tabpanel" aria-labelledby="t-a">
+  <section class="tela"><p>Computador · 1440 × 900</p><div class="desk"><iframe id="fd" src="a.html" title="Abertura em tamanho de computador"></iframe></div>
+    <p class="nota" id="nota" style="color:#F3E6CF;margin-top:10px"></p></section>
+  <section class="tela"><p>Celular · 390 px</p><div class="mob"><iframe id="fm" src="a.html" title="Abertura em tamanho de celular"></iframe></div></section>
+</main>
+<script>
+{
+  const notas = {
+    a: 'A: veludo vermelho, festão com luzes piscando e bolas em pêndulo, vitrine em arco dourado com a foto real. Papai Noel, quebra-nozes e presentes guardam os doces. É a mais tradicional e a de leitura mais imediata.',
+    b: 'B: fachada da confeitaria com toldo listrado e luzes, vitrine de madeira acesa com quatro fotos reais nas prateleiras e cardápio de papel pendurado por fita. Papai Noel na porta, boneco de neve e biscoitos no parapeito. É a que mostra mais produtos logo na abertura.',
+    c: 'C: noite de conto com estrelas cintilando, lua, vilarejo nevado com janelas acesas e paralaxe leve. A torta real fica dentro de uma guirlanda, banhada de luz quente. É a mais cinematográfica e a mais diferente da concorrência.'
+  };
+  const fd = document.getElementById('fd'), fm = document.getElementById('fm'), nota = document.getElementById('nota'), painel = document.getElementById('painel');
+  const abas = [...document.querySelectorAll('[role=tab]')];
+  const escala = () => { const caixa = fd.parentElement; fd.style.transform = `scale(${caixa.clientWidth / 1440})`; };
+  new ResizeObserver(escala).observe(fd.parentElement);
+  const escolher = (b, focar) => {
+    abas.forEach(x => { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; });
+    const x = b.dataset.x; fd.src = x + '.html'; fm.src = x + '.html'; nota.textContent = notas[x];
+    painel.setAttribute('aria-labelledby', b.id); if (focar) b.focus();
+  };
+  abas.forEach((b, i) => {
+    b.addEventListener('click', () => escolher(b));
+    b.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); escolher(abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length], true); }
+    });
+  });
+  nota.textContent = notas.a;
+}
+</script>
+</body>
+</html>

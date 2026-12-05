@@ -26,22 +26,28 @@ window.NatalConfig = {
   },
 
   marca: {
-    nome: 'Juh Cakes',
-    logotipo: null                     // caminho relativo, ex.: 'assets/logo.svg'
+    nome: 'Juh Cake’s',
+    slogan: 'Cada fatia, um carinho.',
+    proprietaria: 'Juliana',
+    logotipo: null                     // sem logotipo oficial confirmado: usar o nome com tratamento tipográfico
   },
 
+  /* Fonte: site institucional da Juh Cake’s (luiztech.vercel.app/projetos/juh-cakes). */
   contato: {
-    whatsapp: null,                    // somente dígitos com DDI+DDD, ex.: '5521999999999'
-    instagram: null,                   // ex.: 'https://instagram.com/perfil'
-    email: null
+    whatsapp: '5521965576351',         // +55 21 96557-6351
+    whatsappExibicao: '(21) 96557-6351',
+    instagram: 'https://www.instagram.com/juhcakes.rj/',
+    instagramExibicao: '@juhcakes.rj',
+    email: null                        // PENDENTE
   },
 
   logistica: {
-    prazoEncomenda: null,              // ex.: 'Encomendas até 20/12'
-    retirada: null,                    // ex.: 'Retirada em ... das 9h às 18h'
-    entrega: null,                     // ex.: 'Entrega na região ...'
-    endereco: null,
-    pagamento: null                    // formas de pagamento — não inventar
+    /* O site institucional fala em 7 dias de antecedência, mas isso não foi confirmado para o Natal. */
+    prazoEncomenda: 'Consulte a disponibilidade para o Natal pelo WhatsApp.',
+    retirada: 'Na confeitaria, na Glória.',
+    entrega: 'Consulte a disponibilidade para o seu bairro pelo WhatsApp.',
+    endereco: 'Rua Santo Amaro, 349 – Glória, Rio de Janeiro – RJ',
+    pagamento: 'Pix, dinheiro ou cartão (com acréscimo no cartão).'
   },
 
   /* Interpretação inicial (sujeita a confirmação): a faixa de preço vale por

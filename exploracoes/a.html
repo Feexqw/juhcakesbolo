@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploração A — Natal Clássico Encantado · Juh Cake’s</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* A — Natal Clássico Encantado
+   VOZ: festiva, tradicional, generosa. IDEIA: vitrine da confeitaria sob a guirlanda da porta.
+   CENA: veludo vermelho, festão com luzes e bolas, vitrine em arco com a foto real, Papai Noel e quebra-nozes guardando os doces. */
+body { background: var(--vermelho-noite); }
+.topo { background: var(--vermelho-noite); color: var(--creme); }
+.marca b { color: var(--ouro-claro); }
+.btn-sel { background: var(--ouro); color: var(--vermelho-escuro); }
+.btn-sel i { background: var(--vermelho-escuro); color: var(--ouro-claro); }
+
+.hero { position: relative; overflow: hidden; color: var(--creme);
+  background:
+    radial-gradient(60% 70% at 72% 52%, rgba(255, 196, 120, .35) 0%, transparent 60%),
+    radial-gradient(120% 90% at 30% 10%, #C3203D 0%, #96132B 45%, #620A1A 100%);
+  padding: 0 clamp(1.1rem, 4vw, 3rem) 9rem; }
+.hero::before { content: ''; position: absolute; inset: 0; opacity: .14; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 22l2.6 6.4L41 31l-6.4 2.6L32 40l-2.6-6.4L23 31l6.4-2.6z' fill='%23F6DFA6'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23F6DFA6'/%3E%3Ccircle cx='64' cy='64' r='1.6' fill='%23F6DFA6'/%3E%3C/svg%3E"); }
+
+/* festão superior */
+.festao { position: absolute; top: -26px; left: -3%; width: 106%; height: 170px; display: flex; z-index: 3; pointer-events: none; }
+.festao img { width: 34%; height: 100%; flex: none; margin-right: -1%; }
+.luzes-m { display: none; }
+.hero .luzes { position: absolute; top: 4px; left: 0; width: 100%; height: 120px; z-index: 4; pointer-events: none; overflow: visible; }
+.pendente { position: absolute; z-index: 5; width: 52px; }
+.pendente.p1 { left: 16%; top: 70px; } .pendente.p2 { left: 49%; top: 92px; width: 62px; } .pendente.p3 { left: 82%; top: 70px; }
+.pendente.p4 { left: 33%; top: 20px; width: 40px; } .pendente.p5 { left: 66%; top: 20px; width: 40px; }
+
+.palco { position: relative; z-index: 6; max-width: 1320px; margin: 0 auto; padding-top: 190px; display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); }
+.texto { text-align: center; }
+.sobre { font-size: .78rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ouro-claro); display: inline-flex; align-items: center; gap: .8rem; }
+.sobre img { width: 18px; }
+h1 { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(3.6rem, 2rem + 7vw, 7.6rem); line-height: .9; letter-spacing: -.03em; margin-top: 1rem; color: var(--ouro-claro); text-shadow: 0 2px 0 #5C0717, 0 0 40px rgba(255, 210, 140, .35); font-variation-settings: 'opsz' 144; }
+h1 em { font-family: var(--f-marca); font-style: normal; font-weight: 600; font-size: .62em; color: var(--creme); margin: 0 .05em; }
+.lede { font-family: var(--f-titulo); font-style: italic; font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem); line-height: 1.25; margin-top: 1.3rem; }
+.apoio { margin: .9rem auto 0; max-width: 34ch; font-size: 1.06rem; line-height: 1.55; color: #F6E3D0; }
+.acoes { margin-top: 1.8rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.cta { background: linear-gradient(180deg, #F6DFA6, #D9AE5C); color: var(--vermelho-escuro); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5), inset 0 1px 0 #fff8; }
+.cta-2 { color: var(--creme); }
+.fatos { margin-top: 1.6rem; display: flex; gap: .6rem 1.4rem; flex-wrap: wrap; justify-content: center; font-size: .9rem; color: #F6E3D0; }
+.fatos b { color: var(--ouro-claro); }
+
+/* vitrine */
+.cena { position: relative; width: min(84%, 540px); margin: 0 auto; }
+.vitrine { position: relative; z-index: 2; border-radius: 50% 50% 22px 22px / 36% 36% 22px 22px; padding: 12px; background: linear-gradient(160deg, #F6DFA6, #B98B3E 50%, #F1D28E); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px #5C0717; }
+.vitrine picture { display: block; border-radius: inherit; overflow: hidden; border: 3px solid #5C0717; background: #2b1a14; }
+.vitrine img { width: 100%; aspect-ratio: 1 / .96; object-fit: cover; object-position: 50% 60%; }
+.vitrine::after { content: ''; position: absolute; inset: 12px; border-radius: inherit; box-shadow: inset 0 0 80px rgba(255, 190, 110, .25); pointer-events: none; }
+.laco { position: absolute; z-index: 4; width: 34%; left: 33%; top: -7%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.noel { position: absolute; z-index: 5; width: 46%; left: -22%; bottom: -6%; filter: drop-shadow(0 18px 20px rgba(0,0,0,.4)); }
+.presentes { position: absolute; z-index: 5; width: 48%; right: -16%; bottom: -9%; filter: drop-shadow(0 16px 18px rgba(0,0,0,.4)); }
+.quebra { position: absolute; z-index: 3; height: 60%; right: -25%; bottom: 6%; filter: drop-shadow(0 16px 18px rgba(0,0,0,.4)); }
+.bengala { position: absolute; z-index: 4; height: 34%; left: 64%; bottom: -10%; transform: rotate(14deg); }
+.azev { position: absolute; z-index: 4; width: 22%; }
+.azev.a1 { left: -9%; top: 16%; transform: rotate(-38deg); } .azev.a2 { right: -9%; top: 16%; transform: rotate(38deg) scaleX(-1); }
+.legenda { position: relative; z-index: 6; text-align: center; margin-top: 2.6rem; font-family: var(--f-titulo); font-style: italic; font-size: .95rem; color: #F6E3D0; }
+.floco { position: absolute; z-index: 1; width: 22px; opacity: .7; }
+
+/* neve de transição */
+.neve { position: absolute; left: 0; right: 0; bottom: -1px; height: 120px; z-index: 7; }
+.proxima { background: var(--creme); padding: 1rem clamp(1.1rem, 4vw, 3rem) 4rem; text-align: center; }
+.proxima p { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: var(--vermelho); }
+.proxima h2 { font-family: var(--f-titulo); font-weight: 400; font-size: 2.6rem; margin-top: .4rem; }
+
+@media (max-width: 1099px) {
+  .palco { display: flex; flex-direction: column; gap: 0; }
+  .texto { display: contents; }
+  .sobre { order: 1; align-self: center; } h1 { order: 2; } .cena { order: 3; margin-top: 2.6rem; margin-bottom: 1.4rem; }
+  .lede { order: 4; } .apoio { order: 5; } .acoes { order: 6; } .fatos { order: 7; }
+  .palco > .texto > * { text-align: center; }
+  .sobre .ano { display: none; }
+}
+@media (max-width: 959px) {
+  .pendente.p4, .pendente.p5 { display: none; }
+  .pendente.p2 { display: none; }
+  .cena { width: 74%; }
+  .acoes { flex-direction: column; align-items: center; gap: .2rem; }
+  .quebra { display: none; }
+  .noel { width: 40%; left: -6%; bottom: -8%; }
+  .presentes { width: 42%; right: -4%; }
+  .azev.a1 { left: -2%; } .azev.a2 { right: -2%; }
+  .hero { padding-bottom: 7rem; }
+  .palco { padding-top: 140px; }
+  .festao { height: 120px; top: -18px; }
+  .luzes-d { display: none; } .luzes-m { display: block; height: 80px !important; }
+  .festao img { width: 70%; margin-right: -6%; }
+  .pendente.p1 { left: 10%; top: 56px; width: 40px; } .pendente.p2 { left: 46%; top: 72px; width: 46px; } .pendente.p3 { left: 80%; top: 56px; width: 40px; }
+}
+@media (min-width: 1100px) {
+  .palco { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 3rem; padding-top: 150px; }
+  .hero { padding-bottom: 6.5rem; }
+  .texto { text-align: left; }
+  .apoio { margin-left: 0; }
+  .acoes, .fatos { justify-content: flex-start; }
+  .cena { margin-right: 6%; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#"><b>Juh Cake’s</b><small>Cada fatia, um carinho</small></a>
+  <nav class="nav" aria-label="Categorias"><a href="../index.html#tortas">Tortas</a><a href="../index.html#rabanadas">Rabanadas</a><a href="../index.html#guirlandas">Guirlandas</a><a href="../index.html#travessas">Travessas</a></nav>
+  <a class="btn-sel" href="../index.html">Sua seleção <i>0</i></a>
+</header>
+
+<section class="hero" aria-labelledby="t">
+  <div class="festao" aria-hidden="true"><img src="../assets/decor/festao.svg" alt=""><img src="../assets/decor/festao.svg" alt=""><img src="../assets/decor/festao.svg" alt=""></div>
+  <svg class="luzes luzes-d" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q240 78 480 8M480 8Q720 78 960 8M960 8Q1200 78 1440 8" fill="none" stroke="#2B1A14" stroke-width="2"/><g class="lamp l0" transform="translate(53 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(107 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(160 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(213 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(267 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(320 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(373 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(427 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(533 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(587 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(640 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(693 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l0" transform="translate(747 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(800 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(853 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(907 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(1013 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(1067 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(1120 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(1173 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(1227 43)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FF5468"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(1280 39)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFD27A" opacity=".28"/></g><g class="lamp l1" transform="translate(1333 32)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l2" transform="translate(1387 22)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="11" rx="16" ry="16" fill="#FFF3D6" opacity=".28"/></g></svg><svg class="luzes luzes-m" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q98 42 195 8M195 8Q292 42 390 8" fill="none" stroke="#2B1A14" stroke-width="2"/><g class="lamp l0" transform="translate(32 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l1" transform="translate(65 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g><g class="lamp l2" transform="translate(98 25)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l0" transform="translate(130 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l1" transform="translate(162 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l2" transform="translate(228 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g><g class="lamp l0" transform="translate(260 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#7FE0A0"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#7FE0A0" opacity=".28"/></g><g class="lamp l1" transform="translate(292 25)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFF3D6"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFF3D6" opacity=".28"/></g><g class="lamp l2" transform="translate(325 23)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FF5468"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FF5468" opacity=".28"/></g><g class="lamp l0" transform="translate(358 17)"><rect x="-3" y="-2" width="6" height="6" rx="1" fill="#2B1A14"/><ellipse cx="0" cy="10" rx="3.8" ry="5" fill="#FFD27A"/><ellipse class="halo" cx="0" cy="10" rx="13" ry="13" fill="#FFD27A" opacity=".28"/></g></svg>
+  <img class="pendente p1 balanca" src="../assets/decor/bola-vermelha.svg" alt="" aria-hidden="true">
+  <img class="pendente p2 balanca b2" src="../assets/decor/bola-dourada.svg" alt="" aria-hidden="true">
+  <img class="pendente p3 balanca b3" src="../assets/decor/bola-verde.svg" alt="" aria-hidden="true">
+  <img class="pendente p4 balanca b3" src="../assets/decor/bola-dourada.svg" alt="" aria-hidden="true">
+  <img class="pendente p5 balanca" src="../assets/decor/bola-vermelha.svg" alt="" aria-hidden="true">
+
+  <img class="floco cintila" style="left:6%;top:46%" src="../assets/decor/floco.svg" alt="" aria-hidden="true">
+  <img class="floco cintila c2" style="left:44%;top:78%;width:16px" src="../assets/decor/floco.svg" alt="" aria-hidden="true">
+  <img class="floco cintila c3" style="right:4%;top:30%;width:18px" src="../assets/decor/floco.svg" alt="" aria-hidden="true">
+  <img class="floco cintila c2" style="left:30%;top:36%;width:12px" src="../assets/decor/floco.svg" alt="" aria-hidden="true">
+
+  <div class="palco">
+    <div class="texto">
+      <p class="sobre entra"><img src="../assets/decor/estrela.svg" alt="" class="cintila">Juh Cake’s apresenta<span class="ano"> · Coleção 2026</span><img src="../assets/decor/estrela.svg" alt="" class="cintila c2"></p>
+      <h1 id="t" class="entra d1">Natal <em>à</em> Mesa</h1>
+      <p class="lede entra d2">Neste Natal, compartilhe carinho em cada fatia.</p>
+      <p class="apoio entra d3">Uma coleção especial de sobremesas para transformar sua ceia em uma lembrança doce.</p>
+      <div class="acoes entra d4">
+        <a class="cta" href="../index.html#tortas">Explorar cardápio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a class="cta-2" href="https://wa.me/5521965576351" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <p class="fatos entra d4"><span><b>Tortas</b> a partir de R$ 190,00</span><span><b>Rabanadas</b> a partir de R$ 6,50/un.</span></p>
+    </div>
+    <div class="cena">
+      <div class="vitrine entra d2">
+        <picture>
+          <source type="image/webp" srcset="../assets/img/tortas-conjunto-800.webp 800w, ../assets/img/tortas-conjunto-1200.webp 1200w" sizes="(min-width: 1100px) 50vw, 100vw">
+          <img src="../assets/img/tortas-conjunto-800.jpg" width="1200" height="900" alt="Torta cookie com Nutella cortada à frente de um cheesecake de frutas vermelhas" fetchpriority="high">
+        </picture>
+      </div>
+      <img class="laco entra d3" src="../assets/decor/laco.svg" alt="" aria-hidden="true">
+      <img class="azev a1" src="../assets/decor/azevinho.svg" alt="" aria-hidden="true">
+      <img class="azev a2" src="../assets/decor/azevinho.svg" alt="" aria-hidden="true">
+      <img class="quebra surge" src="../assets/decor/quebra-nozes.svg" alt="" aria-hidden="true">
+      <img class="noel surge" src="../assets/decor/papai-noel.svg" alt="Ilustração de Papai Noel acenando">
+      <img class="bengala surge" src="../assets/decor/bengala.svg" alt="" aria-hidden="true">
+      <img class="presentes surge" src="../assets/decor/presentes.svg" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <svg class="neve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 40 220 96 360 74 C500 50 600 100 760 76 C900 54 1000 98 1150 72 C1280 50 1360 84 1440 64 V120 H0 Z" fill="#FFF4E2"/><path d="M0 84 C140 60 240 104 380 88 C520 70 640 110 780 92 C920 76 1040 108 1180 88 C1300 72 1380 96 1440 84" fill="none" stroke="#DCE6EE" stroke-width="3"/></svg>
+</section>
+<div class="proxima"><p>01 · Tortas especiais</p><h2>Para o centro da mesa</h2></div>
+<p class="rotulo-exp">Exploração A · Natal Clássico Encantado</p>
+</body>
+</html>
