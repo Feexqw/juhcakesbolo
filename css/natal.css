@@ -357,3 +357,44 @@ body { background-color: var(--creme); }
 /* estabilidade de layout: reserva espaço do que o JS preenche */
 .hero__fatos { min-height: 3.4em; }
 .topo .marca { min-height: 52px; }
+
+/* ---------- Variantes (sabores e tamanhos) ---------- */
+.variantes { margin-top: 1.2rem; display: grid; gap: .2rem; }
+.variantes__titulo { font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--dourado-texto); }
+.secao--bordo .variantes__titulo, .secao--pinheiro .variantes__titulo { color: var(--dourado-claro); }
+.variante { padding: .75rem 0 .2rem; border-top: 1px dashed rgba(122, 92, 34, .35); }
+.secao--bordo .variante { border-top-color: rgba(246, 223, 166, .35); }
+.variante:first-of-type { border-top: 0; }
+.variante__nome { font-family: var(--f-titulo); font-size: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+.variante__nome span { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--cacau-suave); }
+.secao--bordo .variante__nome span { color: var(--creme-suave); }
+.variante__nome b { font-family: var(--f-ui); font-size: var(--t-sm); }
+.variante .acao { margin-top: .5rem; }
+.variante .acao__info { min-height: 0; }
+.variantes__faixa { margin-top: .6rem; font-size: var(--t-sm); }
+
+/* detalhes do produto (tamanho, rendimento) */
+.detalhes { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.detalhes li { padding: .35rem .8rem; border-radius: 999px; font-size: var(--t-sm); font-weight: 600; border: 1px solid currentColor; }
+.secao--pinheiro .detalhes li { color: var(--dourado-claro); }
+
+/* travessas sem foto */
+.travessa--sem-foto .prato__texto {
+  position: relative; padding: 2.2rem 1.6rem 1.6rem; border-radius: 10px; background: var(--papel);
+  box-shadow: 0 0 0 6px var(--papel), 0 0 0 7px #C9A35A, 0 24px 40px -24px rgba(48, 20, 10, .5);
+}
+.travessa__orn { position: absolute; width: 74px; top: -26px; left: 50%; transform: translateX(-50%); }
+.travessa--sem-foto .prato__nome { text-align: center; }
+.travessa--sem-foto .prato__nota { text-align: center; color: var(--cacau-suave); }
+@media (min-width: 720px) {
+  .travessa--d { grid-column: 1 / span 6; }
+  .travessa--e { grid-column: 7 / span 6; margin-top: clamp(2rem, 4vw, 3rem); }
+}
+@media (min-width: 1024px) {
+  .travessa--d { grid-column: 2 / span 5; }
+  .travessa--e { grid-column: 8 / span 5; }
+}
+.mini-sem-foto { width: 64px; height: 64px; display: grid; place-items: center; background: var(--papel); border: 3px solid var(--papel); box-shadow: 0 2px 8px -3px rgba(48, 32, 25, .4); }
+.mini-sem-foto img { width: 46px; height: auto; border: 0; box-shadow: none; }
+.secao--pinheiro .prato__preco .valor, .secao--bordo .prato__preco .valor { color: var(--dourado-claro); }
+.secao--pinheiro .prato__preco .un, .secao--bordo .prato__preco .un { color: var(--creme-suave); }

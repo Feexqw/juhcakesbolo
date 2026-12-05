@@ -28,7 +28,7 @@ t('tortas com preço fixo', function () {
   assert.strictEqual(total({ 'torta-cookie-nutella': 1, 'torta-cheesecake-frutas-vermelhas': 1, 'torta-raffaello': 2 }), 19000 + 20000 + 40000);
 });
 t('itens sob consulta ficam fora do total', function () {
-  var r = P.calcularSelecao({ 'guirlandas-colecao': 2, 'travessa-limao': 1, [T]: 10 }, C.produtos, C.regras);
+  var r = P.calcularSelecao({ 'travessa-maracuja': 2, 'travessa-limao': 1, [T]: 10 }, C.produtos, C.regras);
   assert.strictEqual(r.totalCentavos, 6500);
   assert.strictEqual(r.sobConsulta.length, 2);
   assert.strictEqual(r.comPreco.length, 1);
@@ -67,18 +67,33 @@ t('WhatsApp: validação e link', function () {
   assert.strictEqual(P.linkWhatsapp(null, msg), null);
 });
 t('mensagem cita confirmação e itens sob consulta', function () {
-  var msg = P.montarMensagem(P.calcularSelecao({ [T]: 12, 'guirlandas-colecao': 1 }, C.produtos, C.regras), C);
+  var msg = P.montarMensagem(P.calcularSelecao({ [T]: 12, 'travessa-limao': 1 }, C.produtos, C.regras), C);
   assert.ok(/12× Rabanada tradicional/.test(msg));
   assert.ok(/R\$\s78,00/.test(msg));
   assert.ok(/sob consulta/.test(msg));
   assert.ok(/não uma compra concluída/.test(msg));
-  assert.ok(/^Olá, Juh Cake’s!/.test(msg));
+  assert.ok(/^Olá, Juh Cakes!/.test(msg));
 });
 t('catálogo: sem preço inventado; contato real e e-mail/logo pendentes', function () {
-  C.produtos.filter(function (p) { return p.categoria === 'travessas' || p.categoria === 'guirlandas'; })
-    .forEach(function (p) { assert.strictEqual(p.precoCentavos, null, p.id); });
+  C.produtos.filter(function (p) { return p.categoria === 'travessas'; })
+    .forEach(function (p) { assert.strictEqual(p.precoCentavos, null, p.id); assert.strictEqual(p.variantes.length, 2, p.id); });
+  var g = C.produtos.filter(function (p) { return p.id === 'guirlandas-colecao'; })[0];
+  assert.strictEqual(g.precoCentavos, 12900); assert.strictEqual(g.tamanho, '20 cm'); assert.strictEqual(g.rendimento, 'Serve 15 pessoas');
+  assert.strictEqual(C.logistica.prazoEncomenda, 'Encomendas até 22/12');
   assert.ok(P.whatsappValido(C.contato.whatsapp), 'WhatsApp configurado e válido');
   assert.strictEqual(C.contato.email, null);
   assert.strictEqual(C.marca.logotipo, null);
+});
+t('guirlanda R$ 129,00 entra no total', function () { assert.strictEqual(total({ 'guirlandas-colecao': 2, 'torta-raffaello': 1 }), 25800 + 20000); });
+t('sabores de recheada somam na mesma faixa (5 + 5 = R$ 120,00)', function () {
+  var rech = C.produtos.filter(function (p) { return p.id === R; })[0];
+  var sabores = rech.variantes.map(function (v) { return Object.assign({}, rech, { id: R + '--' + v.id, variantes: [] }); });
+  var lista = C.produtos.concat(sabores);
+  var r = P.calcularSelecao({ [R + '--doce-de-leite']: 5, [R + '--chocolate']: 5 }, lista, C.regras);
+  assert.strictEqual(r.totalCentavos, 12000);
+  r = P.calcularSelecao({ [R + '--doce-de-leite']: 5, [R + '--chocolate']: 4 }, lista, C.regras);
+  assert.strictEqual(r.totalCentavos, 11700);
+  r = P.calcularSelecao({ [R + '--ninho-nutella']: 5, [T]: 5 }, lista, C.regras);
+  assert.strictEqual(r.totalCentavos, 6500 + 3500, 'tradicional e recheada não se somam');
 });
 console.log('\n' + ok + ' testes passaram.');

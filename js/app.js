@@ -12,8 +12,26 @@
 
   var CHAVE = 'natalAMesa.selecao';
   var MAX = (C.regras && C.regras.quantidadeMaxima) || 999;
+  /* Sabores e tamanhos (variantes) viram itens próprios da seleção: id "produto--variante".
+     O produto-pai só é exibido; quem entra na seleção é cada variante. */
+  var derivados = [];
+  C.produtos.forEach(function (p) {
+    (p.variantes || []).forEach(function (v) {
+      var d = {};
+      Object.keys(p).forEach(function (k) { d[k] = p[k]; });
+      d.id = p.id + '--' + v.id;
+      d.nome = p.nome + ' · ' + v.nome;
+      d.precoCentavos = typeof v.precoCentavos === 'number' ? v.precoCentavos : p.precoCentavos;
+      d.rendimento = v.rendimento || p.rendimento || null;
+      d.variantes = []; d.derivadoDe = p.id; d.variante = v;
+      derivados.push(d);
+    });
+  });
+  C.produtos = C.produtos.concat(derivados);
   var porId = {};
   C.produtos.forEach(function (p) { porId[p.id] = p; });
+  function temVariantes(p) { return p.variantes && p.variantes.length > 0; }
+  function variantesDe(p) { return derivados.filter(function (d) { return d.derivadoDe === p.id; }); }
 
   var reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -161,9 +179,10 @@
       ' alt="' + esc(opts.alt != null ? opts.alt : im.alt) + '">' +
       '</picture>';
   }
-  function fotosDo(p) { return p.galeria && p.galeria.length ? p.galeria : [p.imagem]; }
+  function fotosDo(p) { return p.galeria && p.galeria.length ? p.galeria : (p.imagem ? [p.imagem] : []); }
 
   function figura(p, sizes, classe) {
+    if (!p.imagem) return '';
     var lista = fotosDo(p);
     var rotulo = 'Ampliar foto' + (lista.length > 1 ? 's' : '') + ': ' + p.nome;
     return '<figure class="foto ' + (classe || '') + '">' +
@@ -209,8 +228,25 @@
     return html + '</div>';
   }
   function acaoHTML(p) {
-    return '<div class="acao" data-acao="' + p.id + '"></div>';
+    if (!temVariantes(p)) return '<div class="acao" data-acao="' + p.id + '"></div>';
+    var titulo = p.categoria === 'rabanadas' ? 'Escolha os sabores' : 'Escolha o tamanho';
+    var html = '<div class="variantes" role="group" aria-label="' + esc(titulo + ': ' + p.nome) + '"><p class="variantes__titulo">' + titulo + '</p>';
+    variantesDe(p).forEach(function (d) {
+      html += '<div class="variante"><p class="variante__nome">' + esc(d.variante.nome) +
+        (d.variante.rendimento ? ' <span>' + esc(d.variante.rendimento) + '</span>' : '') +
+        (typeof d.variante.precoCentavos === 'number' ? ' <b>' + brl(d.variante.precoCentavos) + '</b>' : '') + '</p>' +
+        '<div class="acao" data-acao="' + d.id + '"></div></div>';
+    });
+    if (p.faixas && p.faixas.length > 1) html += '<p class="acao__faixa variantes__faixa" data-faixa-status="' + p.id + '"></p>';
+    else if (!P.temPreco(p)) html += '<p class="acao__faixa variantes__faixa">Valores confirmados pela confeitaria; ficam fora do total.</p>';
+    return html + '</div>';
   }
+  function detalhesHTML(p) {
+    var itens = [p.tamanho, p.rendimento].filter(presente);
+    if (!itens.length) return '';
+    return '<ul class="detalhes">' + itens.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  }
+  function descHTML(p) { return presente(p.descricao) ? '<p class="prato__desc">' + esc(p.descricao) + '</p>' : ''; }
 
   function blocoTorta(p, i) {
     var mods = ['destaque', 'larga', 'retrato'];
@@ -228,10 +264,9 @@
     return '<article class="rabanada rabanada--' + (i === 0 ? 'a' : 'b') + ' revelar" id="p-' + p.id + '" data-produto="' + p.id + '">' +
       figura(p, '(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw') +
       '<div class="prato__texto">' +
-      nomeHTML(p) +
-      '<p class="prato__desc">' + esc(p.descricao) + '</p>' +
+      nomeHTML(p) + descHTML(p) +
       precoHTML(p) +
-      (fotosDo(p).length > 1 ? miniaturas(p, 'Coberturas fotografadas · sabores a confirmar', 0) : '') +
+      (fotosDo(p).length > 1 ? miniaturas(p, 'Algumas das recheadas', 0) : '') +
       acaoHTML(p) +
       '</div></article>';
   }
@@ -239,22 +274,22 @@
     return '<article class="guirlanda revelar" id="p-' + p.id + '" data-produto="' + p.id + '">' +
       figura(p, '(min-width: 1024px) 62vw, 100vw') +
       '<div class="prato__texto">' +
-      '<p class="sobretitulo">Coleção sob consulta</p>' +
-      nomeHTML(p) +
-      '<p class="prato__desc">' + esc(p.descricao) + '</p>' +
-      '<p class="prato__nota">A foto mostra três peças da coleção.</p>' +
+      '<p class="sobretitulo">' + esc(p.rotulo || (P.temPreco(p) ? 'Edição de Natal' : 'Coleção sob consulta')) + '</p>' +
+      nomeHTML(p) + descHTML(p) + detalhesHTML(p) +
+      '<p class="prato__nota">A foto mostra três guirlandas.</p>' +
       precoHTML(p) + acaoHTML(p) +
       '</div></article>';
   }
   function blocoTravessa(p, i) {
-    var mods = ['a', 'b', 'c'];
+    var mods = ['a', 'b', 'c', 'd', 'e', 'd', 'e'];
     var sizes = i === 0 ? '(min-width: 1024px) 56vw, 100vw' : '(min-width: 1024px) 34vw, 100vw';
-    return '<article class="travessa travessa--' + (mods[i] || 'b') + ' revelar" id="p-' + p.id + '" data-produto="' + p.id + '">' +
+    return '<article class="travessa travessa--' + (mods[i] || 'b') + (p.imagem ? '' : ' travessa--sem-foto') + ' revelar" id="p-' + p.id + '" data-produto="' + p.id + '">' +
       figura(p, sizes) +
       '<div class="prato__texto">' +
+      (p.imagem ? '' : '<img class="travessa__orn" src="assets/decor/azevinho.svg" alt="" width="160" height="110" loading="lazy">') +
       (p.rotulo ? '<p class="sobretitulo">' + esc(p.rotulo) + '</p>' : '') +
-      nomeHTML(p) +
-      '<p class="prato__desc">' + esc(p.descricao) + '</p>' +
+      nomeHTML(p) + descHTML(p) +
+      (p.imagem ? '' : '<p class="prato__nota">Ainda sem foto no cardápio.</p>') +
       miniaturas(p, 'Outros ângulos', 1) +
       precoHTML(p) + acaoHTML(p) +
       '</div></article>';
@@ -263,7 +298,7 @@
   function renderCatalogo() {
     var grupos = {};
     C.produtos.forEach(function (p) {
-      if (p.disponivel === false) return; // indisponível confirmado: não exibe
+      if (p.disponivel === false || p.derivadoDe) return; // indisponível ou variante: não vira bloco próprio
       (grupos[p.categoria] = grupos[p.categoria] || []).push(p);
     });
     var fab = { tortas: blocoTorta, rabanadas: blocoRabanada, guirlandas: blocoGuirlanda, travessas: blocoTravessa };
@@ -327,10 +362,12 @@
         }
         var unit = P.precoUnitario(p, grupoQ);
         if (q > 1 || naSelecao) partes.push('<span class="acao__subtotal">Subtotal <strong>' + brl(unit * q) + '</strong></span>');
-        var sf = statusFaixa(p, grupoQ);
-        if (sf) partes.push('<span class="acao__faixa">' + sf + '</span>');
-        marcarDegrau(id, grupoQ);
-      } else {
+        if (!p.derivadoDe) {
+          var sf = statusFaixa(p, grupoQ);
+          if (sf) partes.push('<span class="acao__faixa">' + sf + '</span>');
+          marcarDegrau(id, grupoQ);
+        }
+      } else if (!p.derivadoDe) {
         partes.push('<span class="acao__faixa">Fica fora do total; o valor vem na confirmação.</span>');
       }
       html += partes.join('');
@@ -338,6 +375,20 @@
       html += '</div>';
       el.innerHTML = html;
       el.closest('[data-produto]').classList.toggle('na-selecao', naSelecao);
+    });
+    // produtos com variantes: um status de faixa e um destaque para o grupo todo
+    C.produtos.forEach(function (p) {
+      if (!temVariantes(p)) return;
+      var vs = variantesDe(p);
+      var bloco = document.getElementById('p-' + p.id);
+      if (bloco) bloco.classList.toggle('na-selecao', vs.some(function (d) { return d.id in itens; }));
+      var st = $('[data-faixa-status="' + p.id + '"]');
+      if (st && p.faixas) {
+        var gq = 0;
+        C.produtos.forEach(function (o) { if (p.faixaGrupo && o.faixaGrupo === p.faixaGrupo) gq += itens[o.id] || 0; });
+        st.textContent = gq ? gq + (gq === 1 ? ' unidade' : ' unidades') + ' na seleção. ' + statusFaixa(p, gq) : 'Os sabores somam juntos para chegar às 10 unidades.';
+        marcarDegrau(p.id, Math.max(1, gq));
+      }
     });
   }
   function marcarDegrau(id, q) {
@@ -358,9 +409,11 @@
   var confirmandoLimpeza = false;
 
   function miniFoto(p) {
-    var im = C.imagens[p.imagem];
+    var im = p.imagem && C.imagens[p.imagem];
+    if (!im) return '<span class="mini-sem-foto" aria-hidden="true"><img src="assets/decor/azevinho.svg" alt="" width="160" height="110"></span>';
     return '<img src="assets/img/' + p.imagem + '-160.webp" width="' + im.w + '" height="' + im.h + '" alt="" loading="lazy" decoding="async">';
   }
+
 
   function renderGaveta() {
     var r = resumo();
@@ -705,6 +758,7 @@
       rab.forEach(function (p) { p.faixas.forEach(function (f) { if (f.centavos < menor) { menor = f.centavos; minimo = f.minimo; } }); });
       fatos.push('<li><span>Rabanadas</span> a partir de ' + brl(menor) + '/un. com ' + minimo + ' ou mais</li>');
     }
+    if (C.logistica && presente(C.logistica.prazoEncomenda)) fatos.push('<li><span>' + esc(C.logistica.prazoEncomenda) + '</span></li>');
     $('[data-hero-fatos]').innerHTML = fatos.join('');
 
     // Passo de envio
@@ -737,14 +791,16 @@
     if (!presente(C.contato.email)) pend.push('E-mail comercial');
     var rot = { retirada: 'Retirada', entrega: 'Entrega', endereco: 'Endereço', pagamento: 'Formas de pagamento' };
     Object.keys(rot).forEach(function (k) { if (!presente(C.logistica[k])) pend.push(rot[k]); });
-    pend.push('Prazo específico para as encomendas de Natal');
-    var semPreco = C.produtos.filter(function (p) { return !P.temPreco(p); }).map(function (p) { return p.nome; });
+    if (!presente(C.logistica.prazoEncomenda)) pend.push('Prazo para as encomendas de Natal');
+    var semPreco = C.produtos.filter(function (p) { return !P.temPreco(p) && !p.derivadoDe; }).map(function (p) { return p.nome; });
     if (semPreco.length) pend.push('Valores: ' + semPreco.join(', '));
     var prov = C.produtos.filter(function (p) { return p.nomeConfirmado === false; }).map(function (p) { return p.nome; });
     if (prov.length) pend.push('Nomes e tamanhos definitivos das travessas (provisórios: ' + prov.join(', ') + ')');
-    pend.push('Sabores das guirlandas e das rabanadas recheadas');
+    pend.push('Opções de recheio da guirlanda (tabela citada pela confeitaria)');
+    var semFoto = C.produtos.filter(function (p) { return !p.imagem && !p.derivadoDe; }).map(function (p) { return p.nome; });
+    if (semFoto.length) pend.push('Fotos: ' + semFoto.join(', '));
     pend.push('Peso, rendimento, ingredientes e alergênicos');
-    pend.push('Regra definitiva do desconto por quantidade (hoje: 10+ do mesmo tipo de rabanada)');
+    pend.push('Confirmar se tradicionais e recheadas podem se somar para as 10 unidades (hoje: só os sabores de recheada se somam)');
     $('[data-pendencias-lista]').innerHTML = pend.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
   }
 

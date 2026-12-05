@@ -14,7 +14,7 @@
  *    funcionar também abrindo index.html por duplo clique.
  */
 window.NatalConfig = {
-  versaoSchemaSelecao: 1,
+  versaoSchemaSelecao: 2,              // 2: sabores e tamanhos viram itens próprios (seleções antigas são descartadas)
 
   /* 'prototipo' mostra pendências de dados; 'publicacao' esconde tudo o que
      estiver ausente. Pode ser testado por URL: ?modo=publicacao */
@@ -26,7 +26,7 @@ window.NatalConfig = {
   },
 
   marca: {
-    nome: 'Juh Cake’s',
+    nome: 'Juh Cakes',
     slogan: 'Cada fatia, um carinho.',
     proprietaria: 'Juliana',
     logotipo: null                     // sem logotipo oficial confirmado: usar o nome com tratamento tipográfico
@@ -42,11 +42,11 @@ window.NatalConfig = {
   },
 
   logistica: {
-    /* O site institucional fala em 7 dias de antecedência, mas isso não foi confirmado para o Natal. */
-    prazoEncomenda: 'Consulte a disponibilidade para o Natal pelo WhatsApp.',
-    retirada: 'Na confeitaria, na Glória.',
-    entrega: 'Consulte a disponibilidade para o seu bairro pelo WhatsApp.',
-    endereco: 'Rua Santo Amaro, 349 – Glória, Rio de Janeiro – RJ',
+    /* Informado pela confeitaria em 05/12/2026. */
+    prazoEncomenda: 'Encomendas até 22/12',
+    retirada: 'Rua Pedro Américo, 320',
+    entrega: 'A combinar pelo WhatsApp',
+    endereco: 'Rua Pedro Américo, 320 – Rio de Janeiro – RJ',
     pagamento: 'Pix, dinheiro ou cartão (com acréscimo no cartão).'
   },
 
@@ -129,56 +129,93 @@ window.NatalConfig = {
     {
       id: 'rabanada-recheada', categoria: 'rabanadas',
       nome: 'Rabanada recheada', nomeConfirmado: true,
-      descricao: 'Rabanada com recheio e cobertura. As fotos mostram coberturas diferentes; os sabores disponíveis serão informados na confirmação.',
+      descricao: 'Recheada e coberta, em três sabores. Dá para misturar os sabores para chegar às 10 unidades.',
       precoCentavos: 1300, unidade: 'un.',
       faixas: [ { minimo: 1, centavos: 1300 }, { minimo: 10, centavos: 1200 } ],
       faixaGrupo: 'rabanada-recheada',
       imagem: 'rabanada-recheada-1',
       galeria: ['rabanada-recheada-1', 'rabanada-recheada-2', 'rabanada-recheada-3'],
-      /* Quando os sabores forem confirmados, inclua aqui, ex.:
-         { id: 'doce-de-leite', nome: 'Doce de leite' } — todos somam na mesma faixaGrupo. */
-      variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
+      /* Cada sabor vira um item próprio na seleção; todos somam na mesma faixaGrupo. */
+      variantes: [
+        { id: 'doce-de-leite', nome: 'Doce de leite' },
+        { id: 'chocolate', nome: 'Chocolate' },
+        { id: 'ninho-nutella', nome: 'Ninho com Nutella' }
+      ],
+      disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
     },
 
-    /* ---------- GUIRLANDAS (coleção sob consulta) ---------- */
+    /* ---------- GUIRLANDA (informada em 05/12/2026) ---------- */
     {
       id: 'guirlandas-colecao', categoria: 'guirlandas',
-      nome: 'Guirlandas de Natal', nomeConfirmado: true,
-      descricao: 'Coleção de guirlandas doces para a ceia. Sabores, tamanhos e valores serão informados na confirmação.',
-      precoCentavos: null, unidade: 'un.', faixas: null, faixaGrupo: null,
+      nome: 'Guirlanda de Natal', nomeConfirmado: true,
+      rotulo: 'Massa de brownie',
+      descricao: 'Guirlanda de massa de brownie com o recheio da sua preferência. Consulte as opções de recheio pelo WhatsApp.',
+      precoCentavos: 12900, unidade: 'un.', faixas: null, faixaGrupo: null,
+      tamanho: '20 cm', rendimento: 'Serve 15 pessoas',
       imagem: 'guirlandas', galeria: [],
-      variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
+      variantes: [], disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
 
-    /* ---------- TRAVESSAS (nomes provisórios, sem preço) ---------- */
+    /* ---------- TRAVESSAS (sabores confirmados; valores pendentes) ---------- */
     {
       id: 'travessa-red-velvet', categoria: 'travessas',
-      nome: 'Red Velvet', nomeConfirmado: false,
-      rotulo: 'Travessa com morangos e chantilly',
+      nome: 'Red Velvet', nomeConfirmado: true,
       descricao: 'Camadas de massa vermelha e creme, chantilly e morangos por cima.',
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
-      imagem: 'red-velvet-1',
-      galeria: ['red-velvet-1', 'red-velvet-4', 'red-velvet-2', 'red-velvet-3', 'red-velvet-5'],
-      /* Tamanhos futuros, ex.: { id: 'p', nome: 'Pequena', precoCentavos: null } */
-      variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
+      imagem: 'red-velvet-1', galeria: ['red-velvet-1', 'red-velvet-4', 'red-velvet-2', 'red-velvet-3', 'red-velvet-5'],
+      variantes: [
+        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
+        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+      ],
+      disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
     {
       id: 'travessa-banoffee', categoria: 'travessas',
-      nome: 'Banoffee', nomeConfirmado: false,
-      rotulo: 'Travessa com chantilly polvilhado',
+      nome: 'Banoffee', nomeConfirmado: true,
       descricao: 'Chantilly polvilhado sobre uma camada dourada.',
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'banoffee-1', galeria: ['banoffee-1', 'banoffee-2'],
-      variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
+      variantes: [
+        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
+        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+      ],
+      disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
     {
       id: 'travessa-limao', categoria: 'travessas',
-      nome: 'Torta de limão', nomeConfirmado: false,
-      rotulo: 'Travessa com limão e chantilly',
+      nome: 'Torta de limão', nomeConfirmado: true,
       descricao: 'Creme claro, chantilly em rosetas, raspas e uma rodela de limão.',
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'limao-2', galeria: ['limao-2', 'limao-1', 'limao-3'],
-      variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
+      variantes: [
+        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
+        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+      ],
+      disponivel: null, peso: null, ingredientes: null, alergenicos: null
+    },
+    {
+      id: 'travessa-maracuja', categoria: 'travessas',
+      nome: 'Torta de maracujá', nomeConfirmado: true,
+      descricao: null,
+      precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
+      imagem: null, galeria: [],
+      variantes: [
+        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
+        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+      ],
+      disponivel: null, peso: null, ingredientes: null, alergenicos: null
+    },
+    {
+      id: 'travessa-abacaxi', categoria: 'travessas',
+      nome: 'Delícia de abacaxi', nomeConfirmado: true,
+      descricao: null,
+      precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
+      imagem: null, galeria: [],
+      variantes: [
+        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
+        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+      ],
+      disponivel: null, peso: null, ingredientes: null, alergenicos: null
     }
   ]
 };

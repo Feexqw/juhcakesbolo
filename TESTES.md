@@ -1,8 +1,14 @@
-# Relatório de testes — Natal à Mesa V2 (Juh Cake’s)
+# Relatório de testes — Natal à Mesa V2 (Juh Cakes)
 
 Data: 05/12/2026. Todos os números abaixo foram medidos de fato.
 
-## 1. Regras de preço — `node tests/precos.test.js` → 19/19
+## Atualização de 05/12 (dados da confeitaria)
+
+- `node tests/precos.test.js` → **21/21**. Novos testes: a guirlanda de R$ 129,00 entra no total; 5 doce de leite + 5 chocolate = R$ 120,00 (sabores somam); 5 + 4 = R$ 117,00; tradicional e recheada continuam separadas.
+- `tests/navegador.py`: **64/64** em http e **61/61** em file://. Novos: sabores somam no cartão e na gaveta, guirlanda no total, mensagem com o tamanho da travessa ("Torta de limão · 1 litro"), 18 controles de compra.
+- Lighthouse mobile: 98 / 100 / 100 / 100 (LCP 2,0 s, CLS 0).
+
+## 1. Regras de preço — `node tests/precos.test.js` → 19/19 (V2 inicial)
 
 - Tradicional: 9 = R$ 63,00, 10 = R$ 65,00, 11 = R$ 71,50.
 - Recheada: 9 = R$ 117,00, 10 = R$ 120,00, 11 = R$ 132,00.
@@ -11,7 +17,7 @@ Data: 05/12/2026. Todos os números abaixo foram medidos de fato.
 - Itens sob consulta ficam fora do total.
 - Quantidades inválidas são recusadas e a seleção salva é sanitizada.
 - WhatsApp: validação do número e codificação do link `wa.me`.
-- Mensagem começa com "Olá, Juh Cake’s!".
+- Mensagem começa com "Olá, Juh Cakes!".
 - Catálogo: WhatsApp real e válido; e-mail e logotipo continuam `null`; travessas e guirlandas sem preço.
 
 ## 2. Interface — `python3 tests/navegador.py <url>` (Playwright + Chrome headless)

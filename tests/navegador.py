@@ -88,6 +88,25 @@ async def main():
         ok('5 trad + 5 rech = R$ 100,00 (não somam)', await total_gaveta(pg) == 'R$ 100,00', await total_gaveta(pg))
         await fechar_gaveta(pg)
 
+        # --- Sabores de recheada somam para a faixa ---
+        await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle')
+        for sab in ['doce-de-leite', 'chocolate']:
+            await pg.click(f'[data-adicionar="rabanada-recheada--{sab}"]')
+            await pg.fill(f'[data-qtd="rabanada-recheada--{sab}"]', '5'); await pg.press(f'[data-qtd="rabanada-recheada--{sab}"]', 'Enter'); await pg.wait_for_timeout(60)
+        st = norm(await pg.inner_text('[data-faixa-status="rabanada-recheada"]'))
+        ok('5 doce de leite + 5 chocolate aplicam R$ 12,00', '10 unidades' in st and 'R$ 12,00' in st, st)
+        await abrir_gaveta(pg)
+        ok('gaveta: 5 + 5 sabores = R$ 120,00', await total_gaveta(pg) == 'R$ 120,00', await total_gaveta(pg))
+        await fechar_gaveta(pg)
+        await pg.click('[data-adicionar="guirlandas-colecao"]')
+        await abrir_gaveta(pg)
+        ok('guirlanda R$ 129,00 entra no total (R$ 249,00)', await total_gaveta(pg) == 'R$ 249,00', await total_gaveta(pg))
+        await fechar_gaveta(pg)
+        await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle')
+        await pg.click(f'#p-{T} [data-adicionar]'); await definir(pg, T, 5)
+        await pg.click(f'[data-adicionar="rabanada-recheada--chocolate"]')
+        await pg.fill('[data-qtd="rabanada-recheada--chocolate"]', '5'); await pg.press('[data-qtd="rabanada-recheada--chocolate"]', 'Enter'); await pg.wait_for_timeout(60)
+
         # --- Quantidades inválidas ---
         for v in ['-3', '2.5', '0', 'abc', '']:
             sel = f'#p-{T} [data-qtd]'
@@ -100,8 +119,8 @@ async def main():
             ok(f'entrada inválida "{v}" é recusada', val == '5', val)
 
         # --- Sob consulta ---
-        await pg.click('#p-guirlandas-colecao [data-adicionar]')
-        await pg.click('#p-travessa-limao [data-adicionar]')
+        await pg.click('[data-adicionar="travessa-maracuja--1l"]')
+        await pg.click('[data-adicionar="travessa-limao--2l"]')
         await abrir_gaveta(pg)
         n_consulta = await pg.locator('#gaveta .lista-sel--consulta .linha-sel').count()
         ok('itens sob consulta em lista separada', n_consulta == 2, str(n_consulta))
@@ -111,8 +130,8 @@ async def main():
         await pg.click('#gaveta [data-copiar]')
         await pg.wait_for_timeout(300)
         clip = await pg.evaluate("navigator.clipboard.readText()")
-        ok('copiar lista: área de transferência recebe a mensagem', 'pedido de confirmação' in clip and 'Guirlandas de Natal' in clip and 'R$' in clip, clip[:60])
-        ok('mensagem marca nome provisório', 'Torta de limão (nome provisório)' in clip)
+        ok('copiar lista: área de transferência recebe a mensagem', 'pedido de confirmação' in clip and 'Torta de maracujá · 1 litro' in clip and 'R$' in clip, clip[:60])
+        ok('mensagem traz o tamanho da travessa', 'Torta de limão · 2 litros' in clip)
         await fechar_gaveta(pg)
 
         # --- Persistência e recarga ---
@@ -120,7 +139,7 @@ async def main():
         await abrir_gaveta(pg)
         ok('seleção persiste após recarregar', await total_gaveta(pg) == 'R$ 100,00' and await pg.locator('#gaveta .linha-sel').count() == 4)
         # remover
-        await pg.click('#gaveta [data-remover="guirlandas-colecao"]')
+        await pg.click('#gaveta [data-remover="travessa-maracuja--1l"]')
         ok('remover item', await pg.locator('#gaveta .linha-sel').count() == 3)
         # limpar em dois passos
         await pg.click('#gaveta [data-limpar]')
@@ -145,8 +164,8 @@ async def main():
         # --- Seleção corrompida no armazenamento ---
         await pg.evaluate("localStorage.setItem('natalAMesa.selecao','{lixo')")
         await pg.reload(wait_until='networkidle')
-        ok('JSON corrompido não quebra a página', await pg.locator('[data-acao]').count() == 9)
-        await pg.evaluate("localStorage.setItem('natalAMesa.selecao', JSON.stringify({v:1, itens:{'rabanada-tradicional':-2,'x':3,'torta-raffaello':2}}))")
+        ok('JSON corrompido não quebra a página', await pg.locator('[data-acao]').count() == 18)
+        await pg.evaluate("localStorage.setItem('natalAMesa.selecao', JSON.stringify({v:2, itens:{'rabanada-tradicional':-2,'x':3,'torta-raffaello':2}}))")
         await pg.reload(wait_until='networkidle')
         await abrir_gaveta(pg)
         ok('dados inválidos são filtrados', await total_gaveta(pg) == 'R$ 400,00', await total_gaveta(pg))
@@ -185,12 +204,12 @@ async def main():
         pg6 = await ctx6.new_page()
         await pg6.goto(URL, wait_until='networkidle')
         await pg6.click('#p-torta-raffaello [data-adicionar]')
-        await pg6.click('#p-guirlandas-colecao [data-adicionar]')
+        await pg6.click('[data-adicionar="travessa-limao--1l"]')
         await pg6.click('.topo [data-abrir-selecao]')
         from urllib.parse import unquote
         href = await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'href')
         txt = unquote(href.split('?text=')[1]) if href else ''
-        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cake’s!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Guirlandas de Natal' in txt and 'não uma compra concluída' in txt, txt[:60])
+        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cakes!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Torta de limão · 1 litro' in txt and 'não uma compra concluída' in txt, txt[:60])
         ok('WhatsApp abre em nova aba com rel=noopener', await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'rel') == 'noopener')
         ok('rodapé: WhatsApp, Instagram e mapa', await pg6.locator('[data-contato-lista] a').count() == 3)
         ok('abertura: link do WhatsApp visível', await pg6.locator('.hero [data-whatsapp-link]:not([hidden])').count() == 1)
