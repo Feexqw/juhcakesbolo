@@ -210,6 +210,12 @@
     return '<' + t + ' class="prato__nome">' + esc(p.nome) + marca + '</' + t + '>';
   }
   function precoHTML(p) {
+    if (temVariantes(p)) {
+      var precos = variantesDe(p).map(function (d) { return d.precoCentavos; });
+      if (precos.every(function (v) { return typeof v === 'number'; }) && !(p.faixas && p.faixas.length > 1)) {
+        return '<p class="prato__preco"><span class="un">a partir de</span><span class="valor">' + brl(Math.min.apply(null, precos)) + '</span></p>';
+      }
+    }
     if (!P.temPreco(p)) return '<p class="prato__preco prato__preco--consulta">Valor sob consulta</p>';
     if (p.faixas && p.faixas.length > 1) return escadaHTML(p);
     return '<p class="prato__preco"><span class="valor">' + brl(p.precoCentavos) + '</span><span class="un">por unidade</span></p>';
@@ -238,7 +244,7 @@
         '<div class="acao" data-acao="' + d.id + '"></div></div>';
     });
     if (p.faixas && p.faixas.length > 1) html += '<p class="acao__faixa variantes__faixa" data-faixa-status="' + p.id + '"></p>';
-    else if (!P.temPreco(p)) html += '<p class="acao__faixa variantes__faixa">Valores confirmados pela confeitaria; ficam fora do total.</p>';
+    else if (variantesDe(p).some(function (d) { return !P.temPreco(d); })) html += '<p class="acao__faixa variantes__faixa">Valores confirmados pela confeitaria; ficam fora do total.</p>';
     return html + '</div>';
   }
   function detalhesHTML(p) {

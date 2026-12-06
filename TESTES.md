@@ -2,6 +2,11 @@
 
 Data: 05/12/2026. Todos os números abaixo foram medidos de fato.
 
+## Atualização de 06/12 (preços das travessas, fotos novas, modo publicação)
+
+- `node tests/precos.test.js` → **21/21**, incluindo pequena R$ 65,00, grande R$ 135,00 e foto em todas as travessas.
+- `tests/navegador.py` → **64/64** em http e **61/61** em file://. Agora as travessas entram no total (R$ 100 + 65 + 135 = R$ 300,00), a mensagem mostra "Torta de maracujá · Pequena (1 litro)" e nada fica sob consulta.
+
 ## Atualização de 05/12 (dados da confeitaria)
 
 - `node tests/precos.test.js` → **21/21**. Novos testes: a guirlanda de R$ 129,00 entra no total; 5 doce de leite + 5 chocolate = R$ 120,00 (sabores somam); 5 + 4 = R$ 117,00; tradicional e recheada continuam separadas.

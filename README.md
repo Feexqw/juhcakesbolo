@@ -17,7 +17,7 @@ Tudo o que é comercial fica em **`js/catalogo.js`**. A interface é montada a p
 
 | Campo | Hoje |
 |---|---|
-| `modo` | `'prototipo'`: mostra a faixa "versão para aprovação" e a lista do que ainda está em confirmação. Para publicar, use `'publicacao'` (ou teste com `index.html?modo=publicacao`). |
+| `modo` | `'publicacao'` desde 06/12: sem faixa de protótipo e sem lista de pendências. Para revisar pendências, abra `index.html?modo=prototipo`. |
 | `marca` | `nome: 'Juh Cakes'`, `slogan`, `proprietaria: 'Juliana'`, `logotipo: null` |
 | `contato` | WhatsApp `5521965576351` (exibido como (21) 96557-6351), Instagram `@juhcakes.rj`, `email: null` |
 | `logistica` | Encomendas até 22/12, retirada na Rua Pedro Américo, 320, entrega a combinar pelo WhatsApp, pagamento por Pix, dinheiro ou cartão (com acréscimo) |
@@ -31,7 +31,7 @@ Prazo, retirada, entrega, guirlanda, sabores das travessas e sabores das rechead
 - Rabanada tradicional: R$ 7,00, ou R$ 6,50 a partir de 10.
 - Rabanada recheada: doce de leite, chocolate ou ninho com Nutella; R$ 13,00, ou R$ 12,00 a partir de 10, podendo misturar sabores.
 - Guirlanda de massa de brownie: 20 cm, serve 15 pessoas, R$ 129,00, recheio à escolha.
-- Travessas: banoffee, torta de limão, torta de maracujá, red velvet e delícia de abacaxi, em 1 litro (serve 4 a 6) ou 2 litros (serve 12 a 14). Valores sob consulta.
+- Travessas: banoffee, torta de limão, torta de maracujá, red velvet e delícia de abacaxi. Pequena (1 litro, serve 4 a 6) por R$ 65,00; grande (2 litros, serve 12 a 14) por R$ 135,00. Fotos e descrições de maracujá e abacaxi enviadas em 06/12.
 
 Tarefas comuns:
 
@@ -69,9 +69,7 @@ Tarefas comuns:
 
 Ainda faltam:
 
-- valores das travessas;
 - tabela de recheios da guirlanda;
-- fotos da torta de maracujá e da delícia de abacaxi;
 - se tradicionais e recheadas podem se somar para as 10 unidades;
 - peso, ingredientes e alergênicos;
 - e-mail comercial;

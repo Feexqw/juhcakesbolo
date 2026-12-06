@@ -123,21 +123,21 @@ async def main():
         await pg.click('[data-adicionar="travessa-limao--2l"]')
         await abrir_gaveta(pg)
         n_consulta = await pg.locator('#gaveta .lista-sel--consulta .linha-sel').count()
-        ok('itens sob consulta em lista separada', n_consulta == 2, str(n_consulta))
-        ok('total ignora sob consulta (R$ 100,00)', await total_gaveta(pg) == 'R$ 100,00', await total_gaveta(pg))
+        ok('travessas com preço: nada fica sob consulta', n_consulta == 0, str(n_consulta))
+        ok('travessas somam no total (R$ 100 + 65 + 135 = R$ 300,00)', await total_gaveta(pg) == 'R$ 300,00', await total_gaveta(pg))
         href0 = await pg.get_attribute('#gaveta a[href*="wa.me"]', 'href')
         ok('WhatsApp da confeitaria: link wa.me na gaveta', bool(href0) and href0.startswith('https://wa.me/5521965576351?text='), (href0 or '')[:44])
         await pg.click('#gaveta [data-copiar]')
         await pg.wait_for_timeout(300)
         clip = await pg.evaluate("navigator.clipboard.readText()")
-        ok('copiar lista: área de transferência recebe a mensagem', 'pedido de confirmação' in clip and 'Torta de maracujá · 1 litro' in clip and 'R$' in clip, clip[:60])
-        ok('mensagem traz o tamanho da travessa', 'Torta de limão · 2 litros' in clip)
+        ok('copiar lista: área de transferência recebe a mensagem', 'pedido de confirmação' in clip and 'Torta de maracujá · Pequena (1 litro)' in clip and 'R$' in clip, clip[:60])
+        ok('mensagem traz o tamanho da travessa', 'Torta de limão · Grande (2 litros)' in clip)
         await fechar_gaveta(pg)
 
         # --- Persistência e recarga ---
         await pg.reload(wait_until='networkidle')
         await abrir_gaveta(pg)
-        ok('seleção persiste após recarregar', await total_gaveta(pg) == 'R$ 100,00' and await pg.locator('#gaveta .linha-sel').count() == 4)
+        ok('seleção persiste após recarregar', await total_gaveta(pg) == 'R$ 300,00' and await pg.locator('#gaveta .linha-sel').count() == 4)
         # remover
         await pg.click('#gaveta [data-remover="travessa-maracuja--1l"]')
         ok('remover item', await pg.locator('#gaveta .linha-sel').count() == 3)
@@ -209,7 +209,7 @@ async def main():
         from urllib.parse import unquote
         href = await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'href')
         txt = unquote(href.split('?text=')[1]) if href else ''
-        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cakes!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Torta de limão · 1 litro' in txt and 'não uma compra concluída' in txt, txt[:60])
+        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cakes!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Torta de limão · Pequena (1 litro)' in txt and 'não uma compra concluída' in txt, txt[:60])
         ok('WhatsApp abre em nova aba com rel=noopener', await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'rel') == 'noopener')
         ok('rodapé: WhatsApp, Instagram e mapa', await pg6.locator('[data-contato-lista] a').count() == 3)
         ok('abertura: link do WhatsApp visível', await pg6.locator('.hero [data-whatsapp-link]:not([hidden])').count() == 1)

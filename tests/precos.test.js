@@ -74,9 +74,14 @@ t('mensagem cita confirmação e itens sob consulta', function () {
   assert.ok(/não uma compra concluída/.test(msg));
   assert.ok(/^Olá, Juh Cakes!/.test(msg));
 });
-t('catálogo: sem preço inventado; contato real e e-mail/logo pendentes', function () {
+t('catálogo: preços informados, contato real e e-mail/logo pendentes', function () {
   C.produtos.filter(function (p) { return p.categoria === 'travessas'; })
-    .forEach(function (p) { assert.strictEqual(p.precoCentavos, null, p.id); assert.strictEqual(p.variantes.length, 2, p.id); });
+    .forEach(function (p) {
+      assert.strictEqual(p.variantes.length, 2, p.id);
+      assert.strictEqual(p.variantes[0].precoCentavos, 6500, p.id + ' pequena');
+      assert.strictEqual(p.variantes[1].precoCentavos, 13500, p.id + ' grande');
+      assert.ok(p.imagem, p.id + ' tem foto');
+    });
   var g = C.produtos.filter(function (p) { return p.id === 'guirlandas-colecao'; })[0];
   assert.strictEqual(g.precoCentavos, 12900); assert.strictEqual(g.tamanho, '20 cm'); assert.strictEqual(g.rendimento, 'Serve 15 pessoas');
   assert.strictEqual(C.logistica.prazoEncomenda, 'Encomendas até 22/12');

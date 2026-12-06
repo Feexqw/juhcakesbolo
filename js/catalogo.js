@@ -18,7 +18,7 @@ window.NatalConfig = {
 
   /* 'prototipo' mostra pendências de dados; 'publicacao' esconde tudo o que
      estiver ausente. Pode ser testado por URL: ?modo=publicacao */
-  modo: 'prototipo',
+  modo: 'publicacao',
 
   campanha: {
     titulo: 'Natal à Mesa',            // título editorial da coleção (não é a marca)
@@ -85,6 +85,8 @@ window.NatalConfig = {
     'banoffee-2':           { w: 1200, h: 899,  larguras: [160, 480, 800, 1200], alt: 'A mesma travessa de chantilly polvilhado em outro ângulo' },
     'limao-1':              { w: 1200, h: 899,  larguras: [160, 480, 800, 1200], alt: 'Travessa com creme claro, chantilly e rodela de limão, vista de lado' },
     'limao-2':              { w: 1200, h: 899,  larguras: [160, 480, 800, 1200], alt: 'Travessa com chantilly, raspas e rodela de limão vista em diagonal' },
+    'abacaxi-1':            { w: 1200, h: 900,  larguras: [160, 480, 800, 1200], alt: 'Travessa redonda de delícia de abacaxi com rosetas de chantilly, pedaços de abacaxi, farofa dourada e folhas de hortelã' },
+    'maracuja-1':           { w: 1200, h: 900,  larguras: [160, 480, 800, 1200], alt: 'Travessa redonda de torta de maracujá com rosetas de chantilly e calda de maracujá com sementes' },
     'limao-3':              { w: 1200, h: 899,  larguras: [160, 480, 800, 1200], alt: 'Travessa com chantilly e rodela de limão vista de frente' }
   },
 
@@ -164,8 +166,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'red-velvet-1', galeria: ['red-velvet-1', 'red-velvet-4', 'red-velvet-2', 'red-velvet-3', 'red-velvet-5'],
       variantes: [
-        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
-        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -176,8 +178,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'banoffee-1', galeria: ['banoffee-1', 'banoffee-2'],
       variantes: [
-        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
-        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -188,32 +190,32 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'limao-2', galeria: ['limao-2', 'limao-1', 'limao-3'],
       variantes: [
-        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
-        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
     {
       id: 'travessa-maracuja', categoria: 'travessas',
       nome: 'Torta de maracujá', nomeConfirmado: true,
-      descricao: null,
+      descricao: 'Biscoito maisena triturado, creme de maracujá, finalizado com chantilly.',
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
-      imagem: null, galeria: [],
+      imagem: 'maracuja-1', galeria: [],
       variantes: [
-        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
-        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
     {
       id: 'travessa-abacaxi', categoria: 'travessas',
       nome: 'Delícia de abacaxi', nomeConfirmado: true,
-      descricao: null,
+      descricao: 'Biscoito maisena triturado, creme de abacaxi com geleia, finalizado com chantilly e pedaços de abacaxi.',
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
-      imagem: null, galeria: [],
+      imagem: 'abacaxi-1', galeria: [],
       variantes: [
-        { id: '1l', nome: '1 litro', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: null },
-        { id: '2l', nome: '2 litros', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: null }
+        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     }
