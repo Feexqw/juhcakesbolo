@@ -121,32 +121,47 @@
   }
 
   /* Mensagem em português para WhatsApp ou cópia. */
+  /* Mensagem para o WhatsApp: curta, agrupada por categoria, com o total em destaque.
+     *texto* vira negrito no WhatsApp. Cada item mostra só a quantidade, o nome e o valor final. */
   function montarMensagem(resumo, config) {
     var titulo = (config && config.campanha && config.campanha.titulo) || 'Natal';
-    var l = [];
     var marca = config && config.marca && config.marca.nome;
-    l.push((marca ? 'Olá, ' + marca + '!' : 'Olá!') + ' Gostaria de pedir a confirmação desta encomenda da coleção ' + titulo + ':');
-    if (resumo.comPreco.length) {
+    var cats = (config && config.categorias) || [];
+    var l = [];
+    l.push((marca ? 'Olá, ' + marca + '!' : 'Olá!') + ' 🎄');
+    l.push('Quero fazer uma encomenda da coleção *' + titulo + '*:');
+
+    var todos = resumo.comPreco.concat(resumo.sobConsulta);
+    var grupos = cats.map(function (c) { return { id: c.id, titulo: c.titulo }; });
+    grupos.push({ id: null, titulo: 'Outros' });
+    grupos.forEach(function (g) {
+      var itens = todos.filter(function (it) {
+        var cat = it.produto.categoria;
+        return g.id ? cat === g.id : !cats.some(function (c) { return c.id === cat; });
+      });
+      if (!itens.length) return;
       l.push('');
-      resumo.comPreco.forEach(function (it) {
-        var txt = '• ' + it.quantidade + '× ' + nomeExibicao(it.produto) +
-          ' — ' + formatarBRL(it.unitarioCentavos) + '/' + (it.produto.unidade || 'un.');
-        if (it.faixaAplicada) txt += ' (preço a partir de ' + faixaAtingida(it) + ' un.)';
-        txt += ' = ' + formatarBRL(it.linhaCentavos);
+      l.push('*' + g.titulo.toUpperCase() + '*');
+      itens.forEach(function (it) {
+        var nome = it.produto.nomeMensagem || nomeExibicao(it.produto);
+        var txt = '• ' + it.quantidade + 'x ' + nome + ': ';
+        if (typeof it.linhaCentavos === 'number') {
+          txt += formatarBRL(it.linhaCentavos);
+          if (it.faixaAplicada) txt += ' (' + formatarBRL(it.unitarioCentavos) + ' cada)';
+        } else {
+          txt += 'valor a consultar';
+        }
         l.push(txt);
       });
+    });
+
+    if (resumo.comPreco.length) {
       l.push('');
-      l.push('Total parcial (itens com preço): ' + formatarBRL(resumo.totalCentavos));
-    }
-    if (resumo.sobConsulta.length) {
-      l.push('');
-      l.push('Tenho interesse também (valor sob consulta, fora do total parcial):');
-      resumo.sobConsulta.forEach(function (it) {
-        l.push('• ' + it.quantidade + '× ' + nomeExibicao(it.produto));
-      });
+      l.push('*Total: ' + formatarBRL(resumo.totalCentavos) + '*' + (resumo.sobConsulta.length ? ' (+ itens a consultar)' : ''));
     }
     l.push('');
-    l.push('Entendo que esta mensagem é um pedido de confirmação, não uma compra concluída.');
+    l.push('Retirada ou entrega: a combinar.');
+    l.push('Fico no aguardo da confirmação!');
     return l.join('\n');
   }
 

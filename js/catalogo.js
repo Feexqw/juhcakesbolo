@@ -139,9 +139,9 @@ window.NatalConfig = {
       galeria: ['rabanada-recheada-1', 'rabanada-recheada-2', 'rabanada-recheada-3'],
       /* Cada sabor vira um item próprio na seleção; todos somam na mesma faixaGrupo. */
       variantes: [
-        { id: 'doce-de-leite', nome: 'Doce de leite' },
-        { id: 'chocolate', nome: 'Chocolate' },
-        { id: 'ninho-nutella', nome: 'Ninho com Nutella' }
+        { id: 'doce-de-leite', nome: 'Doce de leite', nomeMensagem: 'Rabanada recheada de doce de leite' },
+        { id: 'chocolate', nome: 'Chocolate', nomeMensagem: 'Rabanada recheada de chocolate' },
+        { id: 'ninho-nutella', nome: 'Ninho com Nutella', nomeMensagem: 'Rabanada recheada de ninho com Nutella' }
       ],
       disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
     },
@@ -166,8 +166,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'red-velvet-1', galeria: ['red-velvet-1', 'red-velvet-4', 'red-velvet-2', 'red-velvet-3', 'red-velvet-5'],
       variantes: [
-        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
-        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
+        { id: '1l', nome: 'Pequena (1 litro)', sufixoMensagem: 'pequena (1 L)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', sufixoMensagem: 'grande (2 L)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -178,8 +178,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'banoffee-1', galeria: ['banoffee-1', 'banoffee-2'],
       variantes: [
-        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
-        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
+        { id: '1l', nome: 'Pequena (1 litro)', sufixoMensagem: 'pequena (1 L)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', sufixoMensagem: 'grande (2 L)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -190,8 +190,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'limao-2', galeria: ['limao-2', 'limao-1', 'limao-3'],
       variantes: [
-        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
-        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
+        { id: '1l', nome: 'Pequena (1 litro)', sufixoMensagem: 'pequena (1 L)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', sufixoMensagem: 'grande (2 L)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -202,8 +202,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'maracuja-1', galeria: [],
       variantes: [
-        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
-        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
+        { id: '1l', nome: 'Pequena (1 litro)', sufixoMensagem: 'pequena (1 L)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', sufixoMensagem: 'grande (2 L)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     },
@@ -214,8 +214,8 @@ window.NatalConfig = {
       precoCentavos: null, unidade: 'travessa', faixas: null, faixaGrupo: null,
       imagem: 'abacaxi-1', galeria: [],
       variantes: [
-        { id: '1l', nome: 'Pequena (1 litro)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
-        { id: '2l', nome: 'Grande (2 litros)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
+        { id: '1l', nome: 'Pequena (1 litro)', sufixoMensagem: 'pequena (1 L)', rendimento: 'Serve 4 a 6 pessoas', precoCentavos: 6500 },
+        { id: '2l', nome: 'Grande (2 litros)', sufixoMensagem: 'grande (2 L)', rendimento: 'Serve 12 a 14 pessoas', precoCentavos: 13500 }
       ],
       disponivel: null, peso: null, ingredientes: null, alergenicos: null
     }

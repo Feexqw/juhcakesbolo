@@ -2,6 +2,10 @@
 
 Data: 05/12/2026. Todos os números abaixo foram medidos de fato.
 
+## Atualização de 06/12 — mensagem do WhatsApp reorganizada
+
+A mensagem agora vem agrupada por categoria (*TORTAS*, *RABANADAS*, *GUIRLANDAS*, *TRAVESSAS*), com uma linha curta por item ("• 2x Red Velvet grande (2 L): R$ 270,00"), o preço unitário só quando a faixa de 10+ se aplica, o *Total* em negrito e um fechamento curto. Testes: 21/21 de preço e 64/64 no navegador.
+
 ## Atualização de 06/12 (preços das travessas, fotos novas, modo publicação)
 
 - `node tests/precos.test.js` → **21/21**, incluindo pequena R$ 65,00, grande R$ 135,00 e foto em todas as travessas.

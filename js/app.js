@@ -24,6 +24,7 @@
       d.precoCentavos = typeof v.precoCentavos === 'number' ? v.precoCentavos : p.precoCentavos;
       d.rendimento = v.rendimento || p.rendimento || null;
       d.variantes = []; d.derivadoDe = p.id; d.variante = v;
+      d.nomeMensagem = v.nomeMensagem || (p.nome + ' ' + (v.sufixoMensagem || v.nome.toLowerCase()));
       derivados.push(d);
     });
   });

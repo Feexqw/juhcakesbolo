@@ -130,8 +130,8 @@ async def main():
         await pg.click('#gaveta [data-copiar]')
         await pg.wait_for_timeout(300)
         clip = await pg.evaluate("navigator.clipboard.readText()")
-        ok('copiar lista: área de transferência recebe a mensagem', 'pedido de confirmação' in clip and 'Torta de maracujá · Pequena (1 litro)' in clip and 'R$' in clip, clip[:60])
-        ok('mensagem traz o tamanho da travessa', 'Torta de limão · Grande (2 litros)' in clip)
+        ok('copiar lista: área de transferência recebe a mensagem', 'aguardo da confirmação' in clip and '1x Torta de maracujá pequena (1 L): R$' in clip and 'R$' in clip, clip[:60])
+        ok('mensagem traz o tamanho da travessa', '1x Torta de limão grande (2 L): R$' in clip)
         await fechar_gaveta(pg)
 
         # --- Persistência e recarga ---
@@ -209,7 +209,7 @@ async def main():
         from urllib.parse import unquote
         href = await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'href')
         txt = unquote(href.split('?text=')[1]) if href else ''
-        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cakes!') and 'Torta Raffaello' in txt and 'Total parcial (itens com preço): R$' in txt and 'Torta de limão · Pequena (1 litro)' in txt and 'não uma compra concluída' in txt, txt[:60])
+        ok('mensagem: saudação, produtos, total parcial, sob consulta e aviso', txt.startswith('Olá, Juh Cakes!') and 'Torta Raffaello' in txt and '*Total: R$' in txt and '1x Torta de limão pequena (1 L)' in txt and 'aguardo da confirmação' in txt, txt[:60])
         ok('WhatsApp abre em nova aba com rel=noopener', await pg6.get_attribute('#gaveta a[href*="wa.me"]', 'rel') == 'noopener')
         ok('rodapé: WhatsApp, Instagram e mapa', await pg6.locator('[data-contato-lista] a').count() == 3)
         ok('abertura: link do WhatsApp visível', await pg6.locator('.hero [data-whatsapp-link]:not([hidden])').count() == 1)

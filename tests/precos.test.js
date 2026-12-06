@@ -68,10 +68,12 @@ t('WhatsApp: validação e link', function () {
 });
 t('mensagem cita confirmação e itens sob consulta', function () {
   var msg = P.montarMensagem(P.calcularSelecao({ [T]: 12, 'travessa-limao': 1 }, C.produtos, C.regras), C);
-  assert.ok(/12× Rabanada tradicional/.test(msg));
+  assert.ok(/• 12x Rabanada tradicional: R\$\s78,00 \(R\$\s6,50 cada\)/.test(msg), msg);
   assert.ok(/R\$\s78,00/.test(msg));
-  assert.ok(/sob consulta/.test(msg));
-  assert.ok(/não uma compra concluída/.test(msg));
+  assert.ok(/valor a consultar/.test(msg));
+  assert.ok(/\*RABANADAS\*/.test(msg) && /\*TRAVESSAS\*/.test(msg));
+  assert.ok(/\*Total: R\$\s78,00\*/.test(msg));
+  assert.ok(/aguardo da confirmação/.test(msg));
   assert.ok(/^Olá, Juh Cakes!/.test(msg));
 });
 t('catálogo: preços informados, contato real e e-mail/logo pendentes', function () {
