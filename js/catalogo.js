@@ -96,7 +96,7 @@ window.NatalConfig = {
       id: 'torta-cookie-nutella', categoria: 'tortas',
       nome: 'Torta cookie com Nutella', nomeConfirmado: true,
       descricao: 'Casca de cookie com gotas de chocolate e recheio de Nutella, que aparece no corte.',
-      precoCentavos: 19000, unidade: 'un.', faixas: null, faixaGrupo: null,
+      precoCentavos: 18000, unidade: 'un.', faixas: null, faixaGrupo: null,
       imagem: 'cookie-nutella', galeria: [],
       variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
     },
@@ -104,7 +104,7 @@ window.NatalConfig = {
       id: 'torta-cheesecake-frutas-vermelhas', categoria: 'tortas',
       nome: 'Cheesecake de frutas vermelhas', nomeConfirmado: true,
       descricao: 'Cheesecake alto, coberto de frutas vermelhas que escorrem pelas bordas.',
-      precoCentavos: 20000, unidade: 'un.', faixas: null, faixaGrupo: null,
+      precoCentavos: 18000, unidade: 'un.', faixas: null, faixaGrupo: null,
       imagem: 'cheesecake', galeria: [],
       variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
     },
@@ -112,7 +112,7 @@ window.NatalConfig = {
       id: 'torta-raffaello', categoria: 'tortas',
       nome: 'Torta Raffaello', nomeConfirmado: true,
       descricao: 'Toda branca, coberta de coco e coroada por esferas de coco na borda.',
-      precoCentavos: 20000, unidade: 'un.', faixas: null, faixaGrupo: null,
+      precoCentavos: 18000, unidade: 'un.', faixas: null, faixaGrupo: null,
       imagem: 'raffaello', galeria: [],
       variantes: [], disponivel: null, peso: null, rendimento: null, ingredientes: null, alergenicos: null
     },

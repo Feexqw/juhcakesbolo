@@ -27,7 +27,7 @@ Prazo, retirada, entrega, guirlanda, sabores das travessas e sabores das rechead
 
 **Cardápio atual:**
 
-- Tortas cookie com Nutella (R$ 190), cheesecake de frutas vermelhas (R$ 200) e Raffaello (R$ 200).
+- Tortas cookie com Nutella, cheesecake de frutas vermelhas e Raffaello: R$ 180,00 cada (desde 10/12).
 - Rabanada tradicional: R$ 7,00, ou R$ 6,50 a partir de 10.
 - Rabanada recheada: doce de leite, chocolate ou ninho com Nutella; R$ 13,00, ou R$ 12,00 a partir de 10, podendo misturar sabores.
 - Guirlanda de massa de brownie: 20 cm, serve 15 pessoas, R$ 129,00, recheio à escolha.

@@ -168,7 +168,7 @@ async def main():
         await pg.evaluate("localStorage.setItem('natalAMesa.selecao', JSON.stringify({v:2, itens:{'rabanada-tradicional':-2,'x':3,'torta-raffaello':2}}))")
         await pg.reload(wait_until='networkidle')
         await abrir_gaveta(pg)
-        ok('dados inválidos são filtrados', await total_gaveta(pg) == 'R$ 400,00', await total_gaveta(pg))
+        ok('dados inválidos são filtrados', await total_gaveta(pg) == 'R$ 360,00', await total_gaveta(pg))
         await fechar_gaveta(pg)
 
         # --- Modo publicação ---

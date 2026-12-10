@@ -25,7 +25,7 @@ t('10 → 9 restaura tarifa normal', function () {
   assert.strictEqual(total({ [T]: 10 }), 6500); assert.strictEqual(total({ [T]: 9 }), 6300);
 });
 t('tortas com preço fixo', function () {
-  assert.strictEqual(total({ 'torta-cookie-nutella': 1, 'torta-cheesecake-frutas-vermelhas': 1, 'torta-raffaello': 2 }), 19000 + 20000 + 40000);
+  assert.strictEqual(total({ 'torta-cookie-nutella': 1, 'torta-cheesecake-frutas-vermelhas': 1, 'torta-raffaello': 2 }), 18000 + 18000 + 36000);
 });
 t('itens sob consulta ficam fora do total', function () {
   var r = P.calcularSelecao({ 'travessa-maracuja': 2, 'travessa-limao': 1, [T]: 10 }, C.produtos, C.regras);
@@ -91,7 +91,7 @@ t('catálogo: preços informados, contato real e e-mail/logo pendentes', functio
   assert.strictEqual(C.contato.email, null);
   assert.strictEqual(C.marca.logotipo, null);
 });
-t('guirlanda R$ 129,00 entra no total', function () { assert.strictEqual(total({ 'guirlandas-colecao': 2, 'torta-raffaello': 1 }), 25800 + 20000); });
+t('guirlanda R$ 129,00 entra no total', function () { assert.strictEqual(total({ 'guirlandas-colecao': 2, 'torta-raffaello': 1 }), 25800 + 18000); });
 t('sabores de recheada somam na mesma faixa (5 + 5 = R$ 120,00)', function () {
   var rech = C.produtos.filter(function (p) { return p.id === R; })[0];
   var sabores = rech.variantes.map(function (v) { return Object.assign({}, rech, { id: R + '--' + v.id, variantes: [] }); });
